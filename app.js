@@ -235,29 +235,24 @@
     return `${b} B`;
   }
 
+  // Draw aspect-ratio-preserving frame onto workCtx (NEVER stretches)
   function drawFitted(drawable, srcW, srcH, targetW, targetH, fitMode, bgFill) {
     workCtx.save();
     workCtx.fillStyle = bgFill;
     workCtx.fillRect(0, 0, targetW, targetH);
+    workCtx.imageSmoothingEnabled = true;
+    workCtx.imageSmoothingQuality = "high";
 
-    if (fitMode === "stretch") {
-      workCtx.drawImage(drawable, 0, 0, srcW, srcH, 0, 0, targetW, targetH);
-    } else if (fitMode === "crop") {
-      const scale = Math.max(targetW / srcW, targetH / srcH);
-      const dw = srcW * scale;
-      const dh = srcH * scale;
-      const dx = (targetW - dw) / 2;
-      const dy = (targetH - dh) / 2;
-      workCtx.drawImage(drawable, 0, 0, srcW, srcH, dx, dy, dw, dh);
-    } else {
-      const scale = Math.min(targetW / srcW, targetH / srcH);
-      const dw = srcW * scale;
-      const dh = srcH * scale;
-      const dx = (targetW - dw) / 2;
-      const dy = (targetH - dh) / 2;
-      workCtx.drawImage(drawable, 0, 0, srcW, srcH, dx, dy, dw, dh);
-    }
+    const scale = fitMode === "crop"
+      ? Math.max(targetW / srcW, targetH / srcH)
+      : Math.min(targetW / srcW, targetH / srcH);
+    const dw = srcW * scale;
+    const dh = srcH * scale;
+    const dx = (targetW - dw) / 2;
+    const dy = (targetH - dh) / 2;
+    workCtx.drawImage(drawable, 0, 0, srcW, srcH, dx, dy, dw, dh);
     workCtx.restore();
+    return { dw: Math.round(dw), dh: Math.round(dh), dx: Math.round(dx), dy: Math.round(dy) };
   }
 
   function applySharpen(imgData, amount) {
@@ -476,14 +471,20 @@
     const bgFill = $("bgFill").value;
     const enc = $("encodingSelect").value;
 
+    let fitInfo;
     if (sourceKind === "video") {
       await seekVideo(sec);
       if (seq !== lastPreviewSeq) return;
-      drawFitted(videoEl, sourceW, sourceH, w, h, fitMode, bgFill);
+      fitInfo = drawFitted(videoEl, sourceW, sourceH, w, h, fitMode, bgFill);
     } else {
       const frame = findGifFrameAt(sec);
       if (!frame) return;
-      drawFitted(frame, sourceW, sourceH, w, h, fitMode, bgFill);
+      fitInfo = drawFitted(frame, sourceW, sourceH, w, h, fitMode, bgFill);
+    }
+    if (fitInfo) {
+      $("previewNote").textContent = fitMode === "crop"
+        ? `No stretch · cropped to fill ${w}×${h} from ${sourceW}×${sourceH}.`
+        : `No stretch · active image ${fitInfo.dw}×${fitInfo.dh} centered inside ${w}×${h} (from ${sourceW}×${sourceH}).`;
     }
 
     let imgData = workCtx.getImageData(0, 0, w, h);
