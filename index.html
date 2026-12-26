@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>ESP32 Video2H — MP4 / WebM / GIF to video_data.h</title>
+  <meta name="description" content="Zero-server, browser-based converter that turns MP4, WebM, MOV, or GIF into a ready-to-flash video_data.h for ESP32/ESP8266 monochrome OLEDs, color TFTs, and E-Paper." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">H</div>
+      <div>
+        <h1>ESP32 Video2H</h1>
+        <p class="subtitle">Local browser converter · Zero uploads · <code>video_data.h</code> only</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="registryBadge" class="status-pill" title="Display registry status">Loading registry…</span>
+      <button type="button" class="btn btn-ghost" id="btnOpenSnippet">C Usage Snippet</button>
+      <a class="btn btn-ghost" href="https://github.com/Pokemonarmy360/esp32-video2h" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: CONTROLS -->
+    <section class="controls" aria-label="Conversion settings">
+      <!-- STEP 1: SOURCE -->
+      <article class="card">
+        <div class="card-head">
+          <h2><span class="step-num">1</span> Source Clip</h2>
+          <span id="sourceMeta" class="muted mono">No file loaded</span>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input type="file" id="fileInput" class="visually-hidden" accept="video/mp4,video/webm,video/quicktime,video/*,image/gif" />
+          <strong class="drop-title" id="dropTitle">Drop MP4 / WebM / MOV / GIF here</strong>
+          <span class="drop-sub">or click to browse · stays 100% on your device</span>
+        </label>
+
+        <div id="sourceError" class="alert alert-error" hidden></div>
+
+        <div id="trimBox" class="trim-box" hidden>
+          <div class="field-row">
+            <label for="trimStart">Start <span class="mono" id="trimStartVal">0.0s</span></label>
+            <input type="range" id="trimStart" min="0" max="10" step="0.1" value="0" />
+          </div>
+          <div class="field-row">
+            <label for="trimEnd">End <span class="mono" id="trimEndVal">0.0s</span></label>
+            <input type="range" id="trimEnd" min="0" max="10" step="0.1" value="10" />
+          </div>
+          <div class="preset-chips" aria-label="Quick tuning presets">
+            <span class="chip-label">Quick preset:</span>
+            <button type="button" class="chip" data-preset="gif">Small GIF</button>
+            <button type="button" class="chip" data-preset="lyric">Lyric Edit (Line Art)</button>
+            <button type="button" class="chip" data-preset="anime">Full-Motion Anime</button>
+            <button type="button" class="chip" data-preset="tiny">Tiny Flash (≤0.8 MB)</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 2: DISPLAY -->
+      <article class="card">
+        <div class="card-head">
+          <h2><span class="step-num">2</span> Display</h2>
+          <button type="button" class="btn-link" id="btnOpenSearch">Search new IC / Custom</button>
+        </div>
+
+        <fieldset class="seg-group" aria-label="Display category">
+          <legend class="sr-only">Display category</legend>
+          <label class="seg">
+            <input type="radio" name="category" value="mono_oled" />
+            <span>Mono OLED</span>
+          </label>
+          <label class="seg">
+            <input type="radio" name="category" value="gray_color_oled" />
+            <span>Gray / RGB OLED</span>
+          </label>
+          <label class="seg">
+            <input type="radio" name="category" value="color_tft" checked />
+            <span>Color TFT / LCD</span>
+          </label>
+          <label class="seg">
+            <input type="radio" name="category" value="epaper" />
+            <span>E-Paper</span>
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label for="displaySelect">Panel Preset</label>
+          <select id="displaySelect"></select>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="outWidth">Width (px)</label>
+            <input type="number" id="outWidth" min="16" max="800" step="1" value="320" />
+          </div>
+          <div class="field">
+            <label for="outHeight">Height (px)</label>
+            <input type="number" id="outHeight" min="16" max="600" step="1" value="240" />
+          </div>
+          <div class="field">
+            <label for="busSelect">Bus (FPS hint)</label>
+            <select id="busSelect">
+              <option value="spi">SPI</option>
+              <option value="i2c">I2C</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quirkNote" class="note-box"></div>
+      </article>
+
+      <!-- STEP 3: FIT & ENCODING -->
+      <article class="card">
+        <div class="card-head">
+          <h2><span class="step-num">3</span> Fit &amp; Encoding</h2>
+          <span class="muted mono" id="fpsRecHint">Rec: ≤ 30 FPS</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fitMode">Fit Mode</label>
+            <select id="fitMode">
+              <option value="letterbox">Letterbox (no crop)</option>
+              <option value="crop">Crop to fill</option>
+              <option value="stretch">Stretch</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bgFill">Letterbox Fill</label>
+            <select id="bgFill">
+              <option value="#000000">Black (#000000)</option>
+              <option value="#ffffff">White (#FFFFFF)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fpsInput">Output FPS <span class="mono" id="fpsVal">30</span></label>
+            <input type="range" id="fpsInput" min="0.5" max="30" step="0.5" value="30" />
+          </div>
+          <div class="field">
+            <label for="dedupThresh">Dedup Sens. <span class="mono" id="dedupVal">0.3</span></label>
+            <input type="range" id="dedupThresh" min="0" max="5" step="0.1" value="0.3" />
+          </div>
+        </div>
+
+        <label class="check-row" for="enableDedup">
+          <input type="checkbox" id="enableDedup" checked />
+          <span>Deduplicate identical / near-still frames (huge savings on line art &amp; lyrics)</span>
+        </label>
+
+        <div class="field">
+          <label for="encodingSelect">Output Format</label>
+          <select id="encodingSelect"></select>
+        </div>
+
+        <!-- COLOR TFT CONTROLS -->
+        <div id="colorControls" class="sub-panel">
+          <div class="field">
+            <label for="jpegQuality">JPEG Quality <span class="mono" id="jpegQVal">88</span></label>
+            <input type="range" id="jpegQuality" min="35" max="96" step="1" value="88" />
+          </div>
+          <div id="ffWarning" class="note-box note-warn" hidden>
+            Firefox encodes <code>4:4:4</code> baseline JPEG at quality ≥ 90 (still works with <code>JPEGDEC</code>, ~15–25% larger than <code>4:2:0</code>). Drop to <strong>89</strong> for smallest files.
+          </div>
+          <label class="check-row" for="enableSharpen">
+            <input type="checkbox" id="enableSharpen" />
+            <span>Light crisp sharpen (helps fine lines &amp; anime eyes after resize)</span>
+          </label>
+          <div class="field" id="rgbEndianWrap" hidden>
+            <label for="rgbEndian">RGB565 Byte Order</label>
+            <select id="rgbEndian">
+              <option value="le">Little-Endian (JPEGDEC / ESP32-TFT default)</option>
+              <option value="be">Big-Endian (raw SPI push / Adafruit)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- MONO / GRAY OLED / EPAPER CONTROLS -->
+        <div id="monoControls" class="sub-panel" hidden>
+          <div class="grid-2" id="monoStyleWrap">
+            <div class="field">
+              <label for="monoExportStyle">Array Style</label>
+              <select id="monoExportStyle">
+                <option value="dedup_map">Deduplicated (FRAME_MAP[])</option>
+                <option value="plain_array">Classic Plain (epd_bitmap_allArray[])</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ditherSelect">Dithering</label>
+              <select id="ditherSelect">
+                <option value="none">None (crisp ink / text)</option>
+                <option value="bayer">Bayer 4×4 (retro halftone)</option>
+                <option value="fs">Floyd-Steinberg (photos / video)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="threshWrap">
+            <label for="monoThresh">B&amp;W Threshold <span class="mono" id="monoThreshVal">140</span></label>
+            <input type="range" id="monoThresh" min="1" max="254" step="1" value="140" />
+          </div>
+
+          <label class="check-row" for="monoInvert">
+            <input type="checkbox" id="monoInvert" checked />
+            <span>Invert B&amp;W (recommended on OLED for white-background animations)</span>
+          </label>
+        </div>
+      </article>
+    </section>
+
+    <!-- RIGHT: PREVIEW & EXPORT -->
+    <section class="preview-col" aria-label="Preview and export">
+      <div class="sticky-stack">
+        <article class="card">
+          <div class="card-head">
+            <h2>Live Display Preview</h2>
+            <span class="mono muted" id="previewDimLabel">320×240</span>
+          </div>
+
+          <div class="bezel-stage">
+            <div class="bezel" id="bezelFrame" data-shape="rect">
+              <canvas id="previewCanvas" width="320" height="240"></canvas>
+              <div class="shape-overlay" id="shapeOverlay" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="preview-toolbar">
+            <button type="button" class="btn btn-sm" id="btnPrevPlay" disabled>Play</button>
+            <input type="range" id="scrubRange" min="0" max="0" step="0.05" value="0" aria-label="Preview timeline scrubber" disabled />
+            <span class="mono muted" id="scrubTime">0.0s</span>
+          </div>
+
+          <div class="tint-row" id="oledTintRow" hidden>
+            <span class="chip-label">OLED Tint:</span>
+            <button type="button" class="tint-btn active" data-tint="white">White</button>
+            <button type="button" class="tint-btn" data-tint="blue">Blue</button>
+            <button type="button" class="tint-btn" data-tint="cyan">Ice Cyan</button>
+            <button type="button" class="tint-btn" data-tint="yb">Yellow + Blue</button>
+          </div>
+          <p class="tiny-hint" id="previewNote">Load a clip on the left to preview the exact processed pixels before exporting.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Flash Budget &amp; Export</h2>
+            <select id="partitionSelect" class="mini-select" aria-label="Target ESP32 partition scheme">
+              <option value="1310720">Default 4M (1.25 MB app)</option>
+              <option value="1966080">Min SPIFFS (1.875 MB app)</option>
+              <option value="3145728" selected>Huge APP / 16M (3.0 MB app)</option>
+              <option value="8388608">Custom 8 MB app</option>
+            </select>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Flash Binary</span>
+              <strong class="mono" id="statBin">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">.h Text File</span>
+              <strong class="mono" id="statText">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Frames</span>
+              <strong class="mono" id="statFrames">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Format / Check</span>
+              <strong class="mono" id="statFormat">MJPEG</strong>
+            </div>
+          </div>
+
+          <div class="meter-wrap">
+            <progress id="flashMeter" max="100" value="0">0%</progress>
+            <div class="meter-caption" id="flashStatus">Estimate appears after export (binary size shrinks ~5× vs .h text file).</div>
+          </div>
+
+          <div id="exportProgressWrap" class="export-progress" hidden>
+            <div class="meter-caption" id="exportProgressLabel">Preparing…</div>
+            <progress id="exportProgress" max="100" value="0">0%</progress>
+          </div>
+
+          <div id="exportAlert" class="alert" hidden></div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btnConvert" disabled>Convert &amp; Export video_data.h</button>
+            <button type="button" class="btn btn-ghost" id="btnCancel" hidden>Cancel</button>
+          </div>
+
+          <div class="action-row secondary-actions">
+            <button type="button" class="btn btn-sm" id="btnDownloadAgain" disabled>Download video_data.h</button>
+            <button type="button" class="btn btn-sm" id="btnCopySnippet">Copy C Snippet</button>
+          </div>
+
+          <p class="tiny-hint">
+            Arduino IDE tip: on N32R8 boards pick <code>Flash Size: "32MB (256Mb)"</code> — lowercase <code>32Mb</code> is only 4 MB!
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Created and developed by <a href="https://github.com/Pokemonarmy360" target="_blank" rel="noopener noreferrer">@Pokemonarmy360</a> · MIT License</span>
+    <span class="footer-links">
+      <a href="https://github.com/Pokemonarmy360" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.instagram.com/pokemonarmy360/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://discord.gg/gxNmbHDCXB" target="_blank" rel="noopener noreferrer">Discord</a>
+    </span>
+  </footer>
+
+  <!-- MODAL 1: Search Upstream / Custom Display -->
+  <dialog id="customDialog" closedby="any" aria-labelledby="customDialogTitle">
+    <div class="dialog-head">
+      <h1 id="customDialogTitle">Find or Add a Display</h1>
+      <form method="dialog"><button type="submit" class="btn btn-sm" aria-label="Close">Close</button></form>
+    </div>
+
+    <div class="field">
+      <label for="icSearchInput">Search GitHub for a new controller IC (e.g. <code>CO5300</code>, <code>GC9D01</code>, <code>NV3007</code>)</label>
+      <div class="inline-row">
+        <input type="text" id="icSearchInput" placeholder="ST7796, GC9D01, CO5300…" autofocus />
+        <button type="button" class="btn btn-primary btn-sm" id="btnSearchGh">Search</button>
+      </div>
+      <div id="ghSearchResults" class="search-results"></div>
+    </div>
+
+    <hr class="sep" />
+
+    <h2 class="sub-h2">Apply Custom Dimensions</h2>
+    <div class="grid-3">
+      <div class="field">
+        <label for="custName">Label / IC</label>
+        <input type="text" id="custName" placeholder="GC9D01 0.71&quot;" />
+      </div>
+      <div class="field">
+        <label for="custW">Width</label>
+        <input type="number" id="custW" min="16" max="800" value="160" />
+      </div>
+      <div class="field">
+        <label for="custH">Height</label>
+        <input type="number" id="custH" min="16" max="600" value="160" />
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="custCat">Category</label>
+        <select id="custCat">
+          <option value="mono_oled">Mono OLED</option>
+          <option value="gray_color_oled">Gray / RGB OLED</option>
+          <option value="color_tft" selected>Color TFT / LCD</option>
+          <option value="epaper">E-Paper</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="custShape">Bezel Shape</label>
+        <select id="custShape">
+          <option value="rect">Rectangle</option>
+          <option value="rounded">Rounded corners</option>
+          <option value="round">Round / Circular</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="btn btn-primary btn-sm" id="btnApplyCustom">Use Custom Display</button>
+      <a class="btn btn-ghost btn-sm" id="btnSubmitIssue" href="https://github.com/Pokemonarmy360/esp32-video2h/issues/new" target="_blank" rel="noopener noreferrer">Submit to Registry</a>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: Minimal C Usage Reference -->
+  <dialog id="snippetDialog" closedby="any" aria-labelledby="snippetDialogTitle">
+    <div class="dialog-head">
+      <h1 id="snippetDialogTitle">Matching C++ Loop Reference</h1>
+      <form method="dialog"><button type="submit" class="btn btn-sm" aria-label="Close">Close</button></form>
+    </div>
+    <p class="muted">Wire your own pins and driver setup — drop <code>video_data.h</code> next to your sketch and plug in the matching snippet:</p>
+    <pre class="code-box"><code id="snippetCode"></code></pre>
+    <div class="action-row">
+      <button type="button" class="btn btn-primary btn-sm" id="btnModalCopy">Copy Snippet</button>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Pokemonarmy360/love-me-not-esp32-tft" target="_blank" rel="noopener noreferrer">Full ESP32 TFT Example</a>
+    </div>
+  </dialog>
+
+  <script src="registry.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
