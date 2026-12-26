@@ -1,0 +1,64 @@
+name: Scan Upstream Display Drivers
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Every Monday at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan Adafruit / TFT_eSPI / LovyanGFX / Arduino_GFX
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/scan_displays.py
+
+      - name: Show report
+        run: cat candidate_report.md
+
+      - name: Create or update tracking issue if new ICs found
+        if: ${{ !cancelled() }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('candidate_report.md', 'utf8');
+            if (body.includes('spotted: **0**')) {
+              console.log('No new controllers spotted; skipping issue update.');
+              return;
+            }
+            const title = 'Weekly display registry scan: new controller candidates';
+            const { data: issues } = await github.rest.issues.listForRepo({
+              ...context.repo,
+              state: 'open',
+              creator: 'github-actions[bot]',
+              per_page: 20,
+            });
+            const existing = issues.find((i) => i.title === title);
+            if (existing) {
+              await github.rest.issues.update({
+                ...context.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                ...context.repo,
+                title,
+                body,
+                labels: ['enhancement'],
+              });
+            }
