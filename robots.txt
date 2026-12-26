@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pokemonarmy360.github.io/esp32-video2h/sitemap.xml

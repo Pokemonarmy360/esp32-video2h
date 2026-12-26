@@ -1,13 +1,24 @@
-<h1 align="center">ESP32 Video2H</h1>
+<h1 align="center">ESP32 Video2H — Video &amp; GIF to C Header Converter</h1>
 
 <p align="center">
-  Turn any <strong>MP4 / WebM / MOV / GIF</strong> into a ready-to-flash <code>video_data.h</code> for <strong>ESP32 / ESP32-S3 / ESP32-C5 / ESP8266</strong>.<br>
-  <strong>100% browser-based</strong> · <strong>Zero uploads</strong> · <strong>Never stretches aspect ratio</strong> · <strong>OLED, Color TFT &amp; E-Paper</strong>
+  Free online converter to turn any <strong>MP4 / WebM / MOV / GIF</strong> into a ready-to-flash <code>video_data.h</code> C array for <strong>ESP32, ESP32-S3, ESP32-C5, ESP32-C6 &amp; ESP8266</strong> — play animations on <strong>OLED, Color TFT &amp; E-Paper</strong> with <strong>no SD card</strong>.<br>
+  <strong>100% browser-based</strong> · <strong>Zero uploads</strong> · <strong>Never stretches aspect ratio</strong> · <strong>image2cpp alternative for video</strong>
 </p>
 
 <p align="center">
   <a href="https://pokemonarmy360.github.io/esp32-video2h/"><strong>▶ Open Live App (GitHub Pages)</strong></a>
 </p>
+
+---
+
+## Supported Displays & Output Formats
+
+| Display Family | Controllers | Output Formats | Compatible Libraries |
+|---|---|---|---|
+| **Monochrome OLED** | `SSD1306`, `SH1106`, `SSD1309`, `SH1107`, `SSD1322`, `SH1122` | 1-bit `MSB` / `LSB (XBM)` / Vertical pages, `FRAME_MAP[]` or `epd_bitmap_allArray[]` | `Adafruit_SSD1306`, `Adafruit_SH110X`, `U8g2` |
+| **Gray / RGB OLED** | `SSD1327`, `SSD1331`, `SSD1351` | 4-bit grayscale, baseline MJPEG, or `RGB565` | `Adafruit_SSD1351`, `JPEGDEC`, `LovyanGFX` |
+| **Color TFT / LCD** | `ILI9341`, `ST7789`, `ST7735`, `GC9A01` (round), `ILI9488`, `ST7796S` | Baseline MJPEG (`4:2:0`) + frame dedup, or raw `RGB565` (`LE`/`BE`) | `JPEGDEC`, `Adafruit_ILI9341`, `TFT_eSPI`, `LovyanGFX`, `Arduino_GFX` |
+| **E-Paper / E-Ink** | `SSD1681`, `SSD1680`, `UC8151`, `UC8176` | 1-bit dithered (`None`, `Bayer 4×4`, `Floyd-Steinberg`) | `GxEPD2`, `Adafruit_EPD` |
 
 ---
 
@@ -53,6 +64,19 @@ Here's the exact way I use **ESP32 Video2H** on my own hardware:
 - Select **Mono OLED → `1.3" Big OLED — White / Blue (128×64)`** *(or `0.96" SSD1306`)*, pick **I2C** (`≤ 20 FPS`) or **SPI** (`30 FPS`).
 - Leave **Invert B&W** checked for white-background edits so the background stays pure black and only the art glows (test it live with the **Blue** or **Yellow + Blue** OLED tint buttons).
 - Pick **`1-bit Horizontal MSB`** for `Adafruit_SSD1306` / `Adafruit_SH110X` or **`1-bit Horizontal LSB / XBM`** for `U8g2`, then choose **`FRAME_MAP[]`** (smallest flash, ~`100 KB` for 10s!) or **`epd_bitmap_allArray[]`** (classic plain array).
+
+---
+
+## FAQ
+
+**Can I play a video on ESP32 without an SD card?**
+Yes — **ESP32 Video2H** packs your trimmed MP4/GIF straight into `PROGMEM` inside `video_data.h`, so it runs directly out of flash on ESP32, ESP32-S3, ESP32-C5, ESP32-C6, and ESP8266.
+
+**Does it work as an image2cpp alternative for MP4 and animated GIFs?**
+Yes — for monochrome OLEDs (`SSD1306`, `SH1106`) it exports both compact deduplicated `FRAME_MAP[]` arrays and classic `epd_bitmap_allArray[]` C byte arrays with `MSB` or `LSB / XBM` bit ordering and live dithering.
+
+**Are my videos uploaded to a server?**
+No. All frame decoding, scaling, dithering, and JPEG/bitmap encoding happen locally inside your browser using HTML5 Canvas and a Web Worker.
 
 ---
 
