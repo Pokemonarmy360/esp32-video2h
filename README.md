@@ -1,3 +1,5 @@
+<img width="1280" height="520" alt="video2h_banner" src="https://github.com/user-attachments/assets/8b47dc96-d3f1-45bf-9710-ce2854f48ff6" />
+
 <h1 align="center">ESP32 Video2H — Video &amp; GIF to C Header Converter</h1>
 
 <p align="center">
