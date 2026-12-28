@@ -4,13 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem('v2h-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
   <title>ESP32 Video2H — Convert MP4 &amp; GIF to video_data.h (OLED/TFT)</title>
   <meta name="description" content="Free browser MP4, WebM &amp; GIF to video_data.h C array converter for ESP32 &amp; ESP8266. Supports SSD1306 OLED, ILI9341 TFT &amp; E-Paper. Zero uploads." />
   <meta name="keywords" content="ESP32 video to C array, ESP32 video_data.h converter, MP4 to OLED SSD1306, GIF to C header Arduino, SH1106 video converter, ILI9341 MJPEG PROGMEM, play video on ESP32 without SD card, image2cpp alternative for video, ST7789 GC9A01 animation converter, U8g2 XBM GIF converter, ESP32-S3 ESP32-C5 TFT video, E-Paper bitmap array generator" />
   <meta name="author" content="Pokemonarmy360" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#141415" />
   <link rel="canonical" href="https://pokemonarmy360.github.io/esp32-video2h/" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2319191b'/%3E%3Crect x='6' y='8' width='20' height='16' rx='3' fill='none' stroke='%23ededed' stroke-width='2'/%3E%3Cpath d='M13.5 12.5 20 16l-6.5 3.5z' fill='%232cc5d6'/%3E%3C/svg%3E" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
@@ -52,23 +61,76 @@
   }
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">H</div>
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+          <path class="mark-play" d="M10 9.25 15.25 12 10 14.75z"></path>
+        </svg>
+      </div>
       <div>
         <h1>ESP32 Video2H</h1>
-        <p class="subtitle">Video &amp; GIF to C Header Converter · Zero uploads · <code>video_data.h</code></p>
+        <p class="subtitle">Local video &amp; GIF to <code>video_data.h</code> converter</p>
       </div>
     </div>
     <div class="topbar-actions">
-      <span id="registryBadge" class="status-pill" title="Display registry status">Loading registry…</span>
-      <button type="button" class="btn btn-ghost" id="btnOpenSnippet">C Usage Snippet</button>
-      <a class="btn btn-ghost" href="https://github.com/Pokemonarmy360/esp32-video2h" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span id="registryBadge" class="status-pill" role="status" title="Display registry status">Loading registry…</span>
+      <button type="button" class="btn btn-ghost" id="btnOpenSnippet">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="8 7 3 12 8 17"></polyline>
+          <polyline points="16 7 21 12 16 17"></polyline>
+          <line x1="14" y1="4" x2="10" y2="20"></line>
+        </svg>
+        <span>C snippet</span>
+      </button>
+      <a class="btn btn-ghost" href="https://github.com/Pokemonarmy360/esp32-video2h" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6"></path>
+          <path d="M10 14 21 3"></path>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        </svg>
+        <span>GitHub</span>
+      </a>
+      <button type="button" class="btn btn-ghost icon-btn" id="btnSettings" popovertarget="settingsMenu" aria-label="Settings" aria-haspopup="menu" title="Settings">
+        <svg class="gear-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
     </div>
   </header>
+
+  <div id="settingsMenu" class="settings-menu" popover="auto" role="menu" aria-label="Settings">
+    <div class="menu-section-label">Theme</div>
+    <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-theme-choice="light">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+      </svg>
+      <span class="menu-item-label">Light</span>
+      <span class="accent-dot dot-light" aria-hidden="true"></span>
+      <svg class="menu-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </button>
+    <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-theme-choice="dark">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span class="menu-item-label">Dark</span>
+      <span class="accent-dot dot-dark" aria-hidden="true"></span>
+      <svg class="menu-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </button>
+  </div>
 
   <main class="workspace">
     <!-- LEFT: CONTROLS -->
@@ -76,14 +138,27 @@
       <!-- STEP 1: SOURCE -->
       <article class="card">
         <div class="card-head">
-          <h2><span class="step-num">1</span> Source Clip</h2>
+          <h2><span class="step-num">01</span> Source clip</h2>
           <span id="sourceMeta" class="muted mono">No file loaded</span>
         </div>
 
         <label class="dropzone" id="dropzone" for="fileInput">
           <input type="file" id="fileInput" class="visually-hidden" accept="video/mp4,video/webm,video/quicktime,video/*,image/gif" />
+          <span class="drop-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15V4"></path>
+              <path d="m7.5 8.5 4.5-4.5 4.5 4.5"></path>
+              <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
+            </svg>
+          </span>
           <strong class="drop-title" id="dropTitle">Drop MP4 / WebM / MOV / GIF here</strong>
-          <span class="drop-sub">or click to browse · stays 100% on your device</span>
+          <span class="drop-sub">or click to browse — stays on your device</span>
+          <span class="format-tags" aria-hidden="true">
+            <span class="fmt-tag">MP4</span>
+            <span class="fmt-tag">WebM</span>
+            <span class="fmt-tag">MOV</span>
+            <span class="fmt-tag">GIF</span>
+          </span>
         </label>
 
         <div id="sourceError" class="alert alert-error" hidden></div>
@@ -98,11 +173,11 @@
             <input type="range" id="trimEnd" min="0" max="10" step="0.1" value="10" />
           </div>
           <div class="preset-chips" aria-label="Quick tuning presets">
-            <span class="chip-label">Quick preset:</span>
+            <span class="chip-label">Preset</span>
             <button type="button" class="chip" data-preset="gif">Small GIF</button>
-            <button type="button" class="chip" data-preset="lyric">Lyric Edit (Line Art)</button>
-            <button type="button" class="chip" data-preset="anime">Full-Motion Anime</button>
-            <button type="button" class="chip" data-preset="tiny">Tiny Flash (≤0.8 MB)</button>
+            <button type="button" class="chip" data-preset="lyric">Line art</button>
+            <button type="button" class="chip" data-preset="anime">Full-motion anime</button>
+            <button type="button" class="chip" data-preset="tiny">Tiny flash (≤0.8 MB)</button>
           </div>
         </div>
       </article>
@@ -110,8 +185,8 @@
       <!-- STEP 2: DISPLAY -->
       <article class="card">
         <div class="card-head">
-          <h2><span class="step-num">2</span> Display</h2>
-          <button type="button" class="btn-link" id="btnOpenSearch">Search new IC / Custom</button>
+          <h2><span class="step-num">02</span> Display</h2>
+          <button type="button" class="btn-link" id="btnOpenSearch">Search IC or custom</button>
         </div>
 
         <fieldset class="seg-group" aria-label="Display category">
@@ -135,7 +210,7 @@
         </fieldset>
 
         <div class="field">
-          <label for="displaySelect">Panel Preset</label>
+          <label for="displaySelect">Panel preset</label>
           <select id="displaySelect"></select>
         </div>
 
@@ -149,7 +224,7 @@
             <input type="number" id="outHeight" min="16" max="600" step="1" value="240" />
           </div>
           <div class="field">
-            <label for="busSelect">Bus (FPS hint)</label>
+            <label for="busSelect">Bus</label>
             <select id="busSelect">
               <option value="spi">SPI</option>
               <option value="i2c">I2C</option>
@@ -163,20 +238,20 @@
       <!-- STEP 3: FIT & ENCODING -->
       <article class="card">
         <div class="card-head">
-          <h2><span class="step-num">3</span> Fit &amp; Encoding</h2>
+          <h2><span class="step-num">03</span> Fit &amp; encoding</h2>
           <span class="muted mono" id="fpsRecHint">Rec: ≤ 30 FPS</span>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="fitMode">Fit Mode (never stretches)</label>
+            <label for="fitMode">Fit mode</label>
             <select id="fitMode">
-              <option value="letterbox">Letterbox (full frame + bars, no crop)</option>
+              <option value="letterbox">Letterbox (full frame)</option>
               <option value="crop">Crop to fill (no stretch)</option>
             </select>
           </div>
           <div class="field">
-            <label for="bgFill">Letterbox Fill</label>
+            <label for="bgFill">Letterbox fill</label>
             <select id="bgFill">
               <option value="#000000">Black (#000000)</option>
               <option value="#ffffff">White (#FFFFFF)</option>
@@ -186,43 +261,43 @@
 
         <div class="grid-2">
           <div class="field">
-            <label for="fpsInput">Output FPS <span class="mono" id="fpsVal">30</span></label>
+            <label for="fpsInput">Output FPS <span class="mono val-readout" id="fpsVal">30</span></label>
             <input type="range" id="fpsInput" min="0.5" max="30" step="0.5" value="30" />
           </div>
           <div class="field">
-            <label for="dedupThresh">Dedup Sens. <span class="mono" id="dedupVal">0.3</span></label>
+            <label for="dedupThresh">Dedup threshold <span class="mono val-readout" id="dedupVal">0.3</span></label>
             <input type="range" id="dedupThresh" min="0" max="5" step="0.1" value="0.3" />
           </div>
         </div>
 
         <label class="check-row" for="enableDedup">
           <input type="checkbox" id="enableDedup" checked />
-          <span>Deduplicate identical / near-still frames (huge savings on line art &amp; lyrics)</span>
+          <span>Deduplicate still frames <span class="check-hint">— cuts flash size on line art and lyrics</span></span>
         </label>
 
         <div class="field">
-          <label for="encodingSelect">Output Format</label>
+          <label for="encodingSelect">Output format</label>
           <select id="encodingSelect"></select>
         </div>
 
         <!-- COLOR TFT CONTROLS -->
         <div id="colorControls" class="sub-panel">
           <div class="field">
-            <label for="jpegQuality">JPEG Quality <span class="mono" id="jpegQVal">88</span></label>
+            <label for="jpegQuality">JPEG quality <span class="mono val-readout" id="jpegQVal">88</span></label>
             <input type="range" id="jpegQuality" min="35" max="96" step="1" value="88" />
           </div>
           <div id="ffWarning" class="note-box note-warn" hidden>
-            Firefox encodes <code>4:4:4</code> baseline JPEG at quality ≥ 90 (still works with <code>JPEGDEC</code>, ~15–25% larger than <code>4:2:0</code>). Drop to <strong>89</strong> for smallest files.
+            Firefox encodes <code>4:4:4</code> baseline JPEG at quality ≥ 90 (compatible with <code>JPEGDEC</code>, ~15–25% larger than <code>4:2:0</code>). Use <strong>89</strong> for smaller headers.
           </div>
           <label class="check-row" for="enableSharpen">
             <input type="checkbox" id="enableSharpen" />
-            <span>Light crisp sharpen (helps fine lines &amp; anime eyes after resize)</span>
+            <span>Subtle sharpen <span class="check-hint">— keeps fine lines crisp after downscale</span></span>
           </label>
           <div class="field" id="rgbEndianWrap" hidden>
-            <label for="rgbEndian">RGB565 Byte Order</label>
+            <label for="rgbEndian">RGB565 byte order</label>
             <select id="rgbEndian">
-              <option value="le">Little-Endian (JPEGDEC / ESP32-TFT default)</option>
-              <option value="be">Big-Endian (raw SPI push / Adafruit)</option>
+              <option value="le">Little-endian (JPEGDEC / ESP32-TFT)</option>
+              <option value="be">Big-endian (raw SPI / Adafruit)</option>
             </select>
           </div>
         </div>
@@ -231,30 +306,30 @@
         <div id="monoControls" class="sub-panel" hidden>
           <div class="grid-2" id="monoStyleWrap">
             <div class="field">
-              <label for="monoExportStyle">Array Style</label>
+              <label for="monoExportStyle">Array style</label>
               <select id="monoExportStyle">
                 <option value="dedup_map">Deduplicated (FRAME_MAP[])</option>
-                <option value="plain_array">Classic Plain (epd_bitmap_allArray[])</option>
+                <option value="plain_array">Classic plain (epd_bitmap_allArray[])</option>
               </select>
             </div>
             <div class="field">
               <label for="ditherSelect">Dithering</label>
               <select id="ditherSelect">
                 <option value="none">None (crisp ink / text)</option>
-                <option value="bayer">Bayer 4×4 (retro halftone)</option>
-                <option value="fs">Floyd-Steinberg (photos / video)</option>
+                <option value="bayer">Bayer 4×4 (halftone)</option>
+                <option value="fs">Floyd-Steinberg (video)</option>
               </select>
             </div>
           </div>
 
           <div class="field" id="threshWrap">
-            <label for="monoThresh">B&amp;W Threshold <span class="mono" id="monoThreshVal">140</span></label>
+            <label for="monoThresh">B&amp;W threshold <span class="mono val-readout" id="monoThreshVal">140</span></label>
             <input type="range" id="monoThresh" min="1" max="254" step="1" value="140" />
           </div>
 
           <label class="check-row" for="monoInvert">
             <input type="checkbox" id="monoInvert" checked />
-            <span>Invert B&amp;W (recommended on OLED for white-background animations)</span>
+            <span>Invert B&amp;W <span class="check-hint">— recommended on OLED for light backgrounds</span></span>
           </label>
         </div>
       </article>
@@ -265,36 +340,57 @@
       <div class="sticky-stack">
         <article class="card">
           <div class="card-head">
-            <h2>Live Display Preview</h2>
-            <span class="mono muted" id="previewDimLabel">320×240</span>
+            <h2>Live display preview</h2>
+            <span class="dim-badge mono" id="previewDimLabel">320×240</span>
           </div>
 
           <div class="bezel-stage">
+            <span class="cal-tick cal-tl" aria-hidden="true"></span>
+            <span class="cal-tick cal-tr" aria-hidden="true"></span>
+            <span class="cal-tick cal-bl" aria-hidden="true"></span>
+            <span class="cal-tick cal-br" aria-hidden="true"></span>
             <div class="bezel" id="bezelFrame" data-shape="rect">
-              <canvas id="previewCanvas" width="320" height="240"></canvas>
+              <span class="pcb-rivet rivet-tl" aria-hidden="true"></span>
+              <span class="pcb-rivet rivet-tr" aria-hidden="true"></span>
+              <span class="pcb-rivet rivet-bl" aria-hidden="true"></span>
+              <span class="pcb-rivet rivet-br" aria-hidden="true"></span>
+              <div class="screen-wrap">
+                <canvas id="previewCanvas" width="320" height="240"></canvas>
+                <div class="standby-hud" id="standbyHud" aria-hidden="true">
+                  <span class="hud-cross"></span>
+                  <span class="hud-state">Standby · no signal</span>
+                  <span class="hud-res mono" id="hudRes">320 × 240</span>
+                </div>
+              </div>
               <div class="shape-overlay" id="shapeOverlay" aria-hidden="true"></div>
             </div>
+            <div class="stage-meta mono" id="stageMeta" aria-hidden="true">ILI9341 · 320×240 · SPI</div>
           </div>
 
           <div class="preview-toolbar">
-            <button type="button" class="btn btn-sm" id="btnPrevPlay" disabled>Play</button>
+            <button type="button" class="btn btn-sm btn-play" id="btnPrevPlay" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l10-6.5z"></path>
+              </svg>
+              <span>Play</span>
+            </button>
             <input type="range" id="scrubRange" min="0" max="0" step="0.05" value="0" aria-label="Preview timeline scrubber" disabled />
             <span class="mono muted" id="scrubTime">0.0s</span>
           </div>
 
           <div class="tint-row" id="oledTintRow" hidden>
-            <span class="chip-label">OLED Tint:</span>
+            <span class="chip-label">OLED tint</span>
             <button type="button" class="tint-btn active" data-tint="white">White</button>
             <button type="button" class="tint-btn" data-tint="blue">Blue</button>
-            <button type="button" class="tint-btn" data-tint="cyan">Ice Cyan</button>
-            <button type="button" class="tint-btn" data-tint="yb">Yellow + Blue</button>
+            <button type="button" class="tint-btn" data-tint="cyan">Ice cyan</button>
+            <button type="button" class="tint-btn" data-tint="yb">Yellow + blue</button>
           </div>
-          <p class="tiny-hint" id="previewNote">Load a clip on the left to preview the exact processed pixels before exporting.</p>
+          <p class="tiny-hint" id="previewNote">Load a clip on the left to preview processed pixels before exporting</p>
         </article>
 
         <article class="card">
           <div class="card-head">
-            <h2>Flash Budget &amp; Export</h2>
+            <h2>Flash budget &amp; export</h2>
             <select id="partitionSelect" class="mini-select" aria-label="Target ESP32 partition scheme">
               <option value="1310720">Default 4M (1.25 MB app)</option>
               <option value="1966080">Min SPIFFS (1.875 MB app)</option>
@@ -305,11 +401,11 @@
 
           <div class="stats-grid">
             <div class="stat">
-              <span class="stat-label">Flash Binary</span>
+              <span class="stat-label">Flash binary</span>
               <strong class="mono" id="statBin">—</strong>
             </div>
             <div class="stat">
-              <span class="stat-label">.h Text File</span>
+              <span class="stat-label">.h text file</span>
               <strong class="mono" id="statText">—</strong>
             </div>
             <div class="stat">
@@ -317,35 +413,40 @@
               <strong class="mono" id="statFrames">—</strong>
             </div>
             <div class="stat">
-              <span class="stat-label">Format / Check</span>
+              <span class="stat-label">Format</span>
               <strong class="mono" id="statFormat">MJPEG</strong>
             </div>
           </div>
 
           <div class="meter-wrap">
-            <progress id="flashMeter" max="100" value="0">0%</progress>
-            <div class="meter-caption" id="flashStatus">Estimate appears after export (binary size shrinks ~5× vs .h text file).</div>
+            <progress id="flashMeter" max="100" value="0" aria-label="Flash partition usage"></progress>
+            <div class="meter-ticks mono" aria-hidden="true">
+              <span>0%</span>
+              <span>50%</span>
+              <span>100%</span>
+            </div>
+            <div class="meter-caption" id="flashStatus">Estimate appears after export (binary size shrinks ~5× vs .h text)</div>
           </div>
 
           <div id="exportProgressWrap" class="export-progress" hidden>
             <div class="meter-caption" id="exportProgressLabel">Preparing…</div>
-            <progress id="exportProgress" max="100" value="0">0%</progress>
+            <progress id="exportProgress" max="100" value="0" aria-label="Export progress"></progress>
           </div>
 
           <div id="exportAlert" class="alert" hidden></div>
 
           <div class="action-row">
-            <button type="button" class="btn btn-primary" id="btnConvert" disabled>Convert &amp; Export video_data.h</button>
+            <button type="button" class="btn btn-primary" id="btnConvert" disabled>Convert &amp; export video_data.h</button>
             <button type="button" class="btn btn-ghost" id="btnCancel" hidden>Cancel</button>
           </div>
 
           <div class="action-row secondary-actions">
             <button type="button" class="btn btn-sm" id="btnDownloadAgain" disabled>Download video_data.h</button>
-            <button type="button" class="btn btn-sm" id="btnCopySnippet">Copy C Snippet</button>
+            <button type="button" class="btn btn-sm" id="btnCopySnippet">Copy C snippet</button>
           </div>
 
-          <p class="tiny-hint">
-            Arduino IDE tip: on N32R8 boards pick <code>Flash Size: "32MB (256Mb)"</code> — lowercase <code>32Mb</code> is only 4 MB!
+          <p class="tiny-hint note-tip">
+            Arduino IDE: on N32R8 boards select <code>Flash Size: "32MB (256Mb)"</code> — lowercase <code>32Mb</code> is only 4 MB
           </p>
         </article>
       </div>
@@ -353,7 +454,7 @@
   </main>
 
   <footer class="footer">
-    <span>Created and developed by <a href="https://github.com/Pokemonarmy360" target="_blank" rel="noopener noreferrer">@Pokemonarmy360</a> · MIT License</span>
+    <span>Built by <a href="https://github.com/Pokemonarmy360" target="_blank" rel="noopener noreferrer">@Pokemonarmy360</a> · MIT License</span>
     <span class="footer-links">
       <a href="https://github.com/Pokemonarmy360" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.instagram.com/pokemonarmy360/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -364,14 +465,14 @@
   <!-- MODAL 1: Search Upstream / Custom Display -->
   <dialog id="customDialog" closedby="any" aria-labelledby="customDialogTitle">
     <div class="dialog-head">
-      <h1 id="customDialogTitle">Find or Add a Display</h1>
+      <h1 id="customDialogTitle">Find or add a display</h1>
       <form method="dialog"><button type="submit" class="btn btn-sm" aria-label="Close">Close</button></form>
     </div>
 
     <div class="field">
-      <label for="icSearchInput">Search GitHub for a new controller IC (e.g. <code>CO5300</code>, <code>GC9D01</code>, <code>NV3007</code>)</label>
+      <label for="icSearchInput">Search GitHub for a controller IC (e.g. <code>CO5300</code>, <code>GC9D01</code>, <code>NV3007</code>)</label>
       <div class="inline-row">
-        <input type="text" id="icSearchInput" placeholder="ST7796, GC9D01, CO5300…" autofocus />
+        <input type="text" id="icSearchInput" placeholder="ST7796, GC9D01, CO5300" autofocus />
         <button type="button" class="btn btn-primary btn-sm" id="btnSearchGh">Search</button>
       </div>
       <div id="ghSearchResults" class="search-results"></div>
@@ -379,7 +480,7 @@
 
     <hr class="sep" />
 
-    <h2 class="sub-h2">Apply Custom Dimensions</h2>
+    <h2 class="sub-h2">Custom dimensions</h2>
     <div class="grid-3">
       <div class="field">
         <label for="custName">Label / IC</label>
@@ -405,36 +506,177 @@
         </select>
       </div>
       <div class="field">
-        <label for="custShape">Bezel Shape</label>
+        <label for="custShape">Bezel shape</label>
         <select id="custShape">
           <option value="rect">Rectangle</option>
           <option value="rounded">Rounded corners</option>
-          <option value="round">Round / Circular</option>
+          <option value="round">Round / circular</option>
         </select>
       </div>
     </div>
 
     <div class="action-row">
-      <button type="button" class="btn btn-primary btn-sm" id="btnApplyCustom">Use Custom Display</button>
-      <a class="btn btn-ghost btn-sm" id="btnSubmitIssue" href="https://github.com/Pokemonarmy360/esp32-video2h/issues/new" target="_blank" rel="noopener noreferrer">Submit to Registry</a>
+      <button type="button" class="btn btn-primary btn-sm" id="btnApplyCustom">Use custom display</button>
+      <a class="btn btn-ghost btn-sm" id="btnSubmitIssue" href="https://github.com/Pokemonarmy360/esp32-video2h/issues/new" target="_blank" rel="noopener noreferrer">Submit to registry</a>
     </div>
   </dialog>
 
   <!-- MODAL 2: Minimal C Usage Reference -->
   <dialog id="snippetDialog" closedby="any" aria-labelledby="snippetDialogTitle">
     <div class="dialog-head">
-      <h1 id="snippetDialogTitle">Matching C++ Loop Reference</h1>
+      <h1 id="snippetDialogTitle">Matching C++ loop reference</h1>
       <form method="dialog"><button type="submit" class="btn btn-sm" aria-label="Close">Close</button></form>
     </div>
-    <p class="muted">Wire your own pins and driver setup — drop <code>video_data.h</code> next to your sketch and plug in the matching snippet:</p>
+    <p class="muted">Wire your own pins and driver setup, drop <code>video_data.h</code> next to your sketch, and paste this loop.</p>
     <pre class="code-box"><code id="snippetCode"></code></pre>
     <div class="action-row">
-      <button type="button" class="btn btn-primary btn-sm" id="btnModalCopy">Copy Snippet</button>
-      <a class="btn btn-ghost btn-sm" href="https://github.com/Pokemonarmy360/love-me-not-esp32-tft" target="_blank" rel="noopener noreferrer">Full ESP32 TFT Example</a>
+      <button type="button" class="btn btn-primary btn-sm" id="btnModalCopy">Copy snippet</button>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Pokemonarmy360/love-me-not-esp32-tft" target="_blank" rel="noopener noreferrer">Full ESP32 TFT example</a>
     </div>
   </dialog>
 
   <script src="registry.js"></script>
   <script src="app.js"></script>
+  <script>
+    (function () {
+      const sliders = document.querySelectorAll('input[type="range"]');
+      function sync(el) {
+        el.style.setProperty('--attr-min', el.min || '0');
+        el.style.setProperty('--attr-max', el.max || '100');
+        el.style.setProperty('--control-value', el.value || '0');
+      }
+      sliders.forEach((el) => {
+        sync(el);
+        el.addEventListener('input', () => sync(el));
+        el.addEventListener('change', () => sync(el));
+      });
+
+      const playBtn = document.getElementById('btnPrevPlay');
+      if (playBtn) {
+        const mo = new MutationObserver(() => {
+          const span = playBtn.querySelector('span');
+          const txt = playBtn.textContent.trim();
+          if (!span && txt) {
+            playBtn.innerHTML = (txt === 'Pause'
+              ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>'
+              : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"></path></svg>')
+              + '<span>' + txt + '</span>';
+          }
+        });
+        mo.observe(playBtn, { childList: true });
+      }
+
+      // Live display standby HUD & hardware readout (read-only mirror of form state)
+      const sourceMeta = document.getElementById('sourceMeta');
+      const standbyHud = document.getElementById('standbyHud');
+      const hudRes = document.getElementById('hudRes');
+      const stageMeta = document.getElementById('stageMeta');
+      const outW = document.getElementById('outWidth');
+      const outH = document.getElementById('outHeight');
+      const busSel = document.getElementById('busSelect');
+      const dispSel = document.getElementById('displaySelect');
+
+      function syncHudState() {
+        if (!standbyHud || !sourceMeta) return;
+        const empty = /no file/i.test(sourceMeta.textContent || '');
+        standbyHud.hidden = !empty;
+      }
+
+      function syncStageMeta() {
+        const w = (outW && outW.value) || '320';
+        const h = (outH && outH.value) || '240';
+        const bus = ((busSel && busSel.value) || 'spi').toUpperCase();
+        if (hudRes) hudRes.textContent = w + ' × ' + h;
+        let label = 'Custom';
+        if (dispSel && dispSel.selectedOptions && dispSel.selectedOptions[0]) {
+          const raw = dispSel.selectedOptions[0].textContent || '';
+          const match = raw.match(/\b([A-Z]{2,5}\d{3,5}[A-Z]?)\b/);
+          label = match ? match[1] : raw.split('(')[0].trim().slice(0, 18);
+        }
+        if (stageMeta) stageMeta.textContent = label + ' · ' + w + '×' + h + ' · ' + bus;
+      }
+
+      if (sourceMeta) {
+        new MutationObserver(syncHudState).observe(sourceMeta, { childList: true, characterData: true, subtree: true });
+        syncHudState();
+      }
+      [outW, outH, busSel, dispSel].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', syncStageMeta);
+        el.addEventListener('change', syncStageMeta);
+      });
+      if (dispSel) {
+        new MutationObserver(syncStageMeta).observe(dispSel, { childList: true });
+      }
+      document.querySelectorAll('input[name="category"]').forEach((r) => {
+        r.addEventListener('change', () => setTimeout(syncStageMeta, 0));
+      });
+      syncStageMeta();
+      setTimeout(syncStageMeta, 120);
+
+      // Theme settings menu (Light = deep red accent, Dark = signal cyan accent)
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const favLink = document.getElementById('faviconLink');
+      const btnSettings = document.getElementById('btnSettings');
+      const settingsMenu = document.getElementById('settingsMenu');
+      const themeBtns = document.querySelectorAll('[data-theme-choice]');
+      const mqlDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function effectiveTheme() {
+        const c = metaScheme ? metaScheme.content : 'light dark';
+        if (c === 'light' || c === 'dark') return c;
+        return mqlDark.matches ? 'dark' : 'light';
+      }
+
+      function syncThemeUI() {
+        const active = effectiveTheme();
+        themeBtns.forEach((b) => {
+          b.setAttribute('aria-checked', String(b.dataset.themeChoice === active));
+        });
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = active === 'light' ? '#f7f7f8' : '#141415';
+        if (favLink) {
+          const fill = active === 'light' ? '%23b91c1c' : '%232cc5d6';
+          const bg = active === 'light' ? '%23ffffff' : '%2319191b';
+          const stroke = active === 'light' ? '%23171717' : '%23ededed';
+          favLink.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='" + bg + "'/%3E%3Crect x='6' y='8' width='20' height='16' rx='3' fill='none' stroke='" + stroke + "' stroke-width='2'/%3E%3Cpath d='M13.5 12.5 20 16l-6.5 3.5z' fill='" + fill + "'/%3E%3C/svg%3E";
+        }
+      }
+
+      function setTheme(choice) {
+        if (metaScheme) metaScheme.content = choice;
+        try { localStorage.setItem('v2h-theme', choice); } catch {}
+        syncThemeUI();
+        if (settingsMenu && typeof settingsMenu.hidePopover === 'function') {
+          try { settingsMenu.hidePopover(); } catch {}
+        }
+      }
+
+      themeBtns.forEach((b) => {
+        b.addEventListener('click', () => setTheme(b.dataset.themeChoice));
+      });
+
+      if (btnSettings && settingsMenu) {
+        settingsMenu.addEventListener('beforetoggle', (e) => {
+          if (e.newState !== 'open') return;
+          const r = btnSettings.getBoundingClientRect();
+          const menuW = 196;
+          const left = Math.max(12, Math.min(window.innerWidth - menuW - 12, r.right - menuW));
+          settingsMenu.style.insetBlockStart = (r.bottom + 8) + 'px';
+          settingsMenu.style.insetInlineStart = left + 'px';
+          settingsMenu.style.insetInlineEnd = 'auto';
+        });
+      }
+
+      mqlDark.addEventListener('change', syncThemeUI);
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'v2h-theme' && metaScheme) {
+          metaScheme.content = (e.newValue === 'light' || e.newValue === 'dark') ? e.newValue : 'light dark';
+          syncThemeUI();
+        }
+      });
+      syncThemeUI();
+    })();
+  </script>
 </body>
 </html>
