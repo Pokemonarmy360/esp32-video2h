@@ -1,7 +1,7 @@
-<h1 align="center">Video2CPP — MP4 &amp; GIF to C/C++ Array Converter</h1>
+<h1 align="center">ESP32 Video2H — Video &amp; GIF to C Header Converter</h1>
 
 <p align="center">
-  <em>Formerly <strong>ESP32 Video2H</strong></em> — free browser-based <strong>image2cpp alternative for video &amp; GIF</strong>.<br>
+  Free online converter &amp; <strong>image2cpp alternative for video &amp; GIF</strong>.<br>
   Convert any <strong>MP4, WebM, MOV, or GIF</strong> into a ready-to-flash C/C++ <code>PROGMEM</code> header (<code>video_data.h</code>) for <strong>Arduino, ESP32, ESP8266, RP2040, STM32, M5Stack, Waveshare &amp; XIAO</strong> — play animations on <strong>OLED, Color TFT &amp; E-Paper</strong> with <strong>no SD card</strong>.<br>
   <strong>100% client-side</strong> · <strong>Zero uploads</strong> · <strong>Never stretches aspect ratio</strong> · <strong>68 boards &amp; 31 displays</strong>
 </p>
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="preview.png" alt="Video2CPP v2.0 interface showing Source Clip, Target Board flash budgeting, Display presets, Encoding controls, and Live Display Preview" width="100%" />
+  <img src="preview.png" alt="ESP32 Video2H v2.0 interface showing Source Clip, Target Board flash budgeting, Display presets, Encoding controls, and Live Display Preview" width="100%" />
 </p>
 
 ---
@@ -76,7 +76,7 @@
 ## FAQ
 
 **Can I play a video on ESP32 without an SD card?**
-Yes — **Video2CPP** packs your trimmed MP4/GIF straight into `PROGMEM` inside `video_data.h`, so it runs directly from flash on ESP32, ESP32-S3, ESP32-C5, ESP32-C6, ESP8266, RP2040, and STM32.
+Yes — **ESP32 Video2H** packs your trimmed MP4/GIF straight into `PROGMEM` inside `video_data.h`, so it runs directly from flash on ESP32, ESP32-S3, ESP32-C5, ESP32-C6, ESP8266, RP2040, and STM32.
 
 **Is this an `image2cpp` / `gif2cpp` alternative for MP4 and animated GIFs?**
 Yes — for monochrome OLEDs and E-Paper it exports both compact deduplicated `FRAME_MAP[]` arrays and classic `epd_bitmap_allArray[]` C byte arrays with `MSB` or `LSB / XBM` bit ordering and live dithering.

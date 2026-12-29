@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
 
   // Worker helper (request-ID keyed Promise map so overlapping calls never deadlock)
-  const worker = new Worker("worker.js");
+  const worker = new Worker("worker.js?v=2.0.1");
   let nextReqId = 1;
   const pendingRequests = new Map();
 

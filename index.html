@@ -12,9 +12,9 @@
       }
     } catch {}
   </script>
-  <title>Video2CPP — MP4 &amp; GIF to C Array for Arduino, ESP32, OLED &amp; TFT</title>
-  <meta name="description" content="Free browser alternative to image2cpp for video &amp; GIF. Convert MP4, WebM, MOV &amp; GIF to C/C++ arrays (PROGMEM) for SSD1306 OLED, ILI9341 TFT &amp; E-Paper (formerly ESP32 Video2H)." />
-  <meta name="keywords" content="Video2CPP, image2cpp for video, gif2cpp, video to C array, GIF to C array, MP4 to OLED SSD1306, SH1106 animation, ILI9341 MJPEG PROGMEM, play video on ESP32 without SD card, Arduino Nano OLED animation, RP2040 TFT video, E-Paper bitmap array generator, video_data.h" />
+  <title>ESP32 Video2H — Convert MP4 &amp; GIF to video_data.h (OLED/TFT)</title>
+  <meta name="description" content="Free browser MP4, WebM &amp; GIF to video_data.h C array converter with 68-board flash/RAM budgeting for Arduino, ESP32, ESP8266, RP2040, OLED, TFT &amp; E-Paper. Zero uploads." />
+  <meta name="keywords" content="ESP32 Video2H, ESP32 video to C array, video_data.h converter, image2cpp for video, GIF to C array, MP4 to OLED SSD1306, SH1106 animation, ILI9341 MJPEG PROGMEM, play video on ESP32 without SD card, Arduino Nano OLED animation, RP2040 TFT video, E-Paper bitmap array generator" />
   <meta name="author" content="Pokemonarmy360" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#141415" />
@@ -23,17 +23,17 @@
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Video2CPP" />
+  <meta property="og:site_name" content="ESP32 Video2H" />
   <meta property="og:url" content="https://pokemonarmy360.github.io/esp32-video2h/" />
-  <meta property="og:title" content="Video2CPP — MP4 &amp; GIF to C Array for Arduino, ESP32, OLED &amp; TFT" />
-  <meta property="og:description" content="Free browser image2cpp alternative for video &amp; GIF. Convert MP4, WebM, MOV, or GIF into C/C++ arrays (PROGMEM / video_data.h) with flash/RAM budgeting. Zero uploads." />
+  <meta property="og:title" content="ESP32 Video2H — MP4 &amp; GIF to video_data.h Converter" />
+  <meta property="og:description" content="Convert MP4, WebM, MOV, or GIF into a ready-to-flash video_data.h C header with board flash/RAM budgeting and automatic trim limits. Zero uploads." />
   <meta property="og:image" content="https://pokemonarmy360.github.io/esp32-video2h/preview.png" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Video2CPP — MP4 &amp; GIF to C Array for Arduino, ESP32, OLED &amp; TFT" />
-  <meta name="twitter:description" content="Convert MP4, WebM, MOV &amp; GIF to C/C++ PROGMEM arrays (video_data.h) with flash/RAM budgeting for Arduino, ESP32, RP2040, OLED, TFT &amp; E-Paper." />
+  <meta name="twitter:title" content="ESP32 Video2H — MP4 &amp; GIF to video_data.h Converter" />
+  <meta name="twitter:description" content="Zero-server MP4, WebM, MOV &amp; GIF to C header converter with board flash/RAM budgeting for Arduino, ESP32, RP2040, OLED, TFT &amp; E-Paper." />
   <meta name="twitter:image" content="https://pokemonarmy360.github.io/esp32-video2h/preview.png" />
 
   <!-- Structured Data (Schema.org WebApplication) -->
@@ -41,8 +41,8 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Video2CPP",
-    "alternateName": ["ESP32 Video2H", "image2cpp for video", "GIF2CPP", "Microcontroller Video & GIF to C Array Converter"],
+    "name": "ESP32 Video2H",
+    "alternateName": ["Microcontroller Video & GIF to C Header Converter", "image2cpp for video", "GIF to C Array"],
     "url": "https://pokemonarmy360.github.io/esp32-video2h/",
     "image": "https://pokemonarmy360.github.io/esp32-video2h/preview.png",
     "applicationCategory": "DeveloperApplication",
@@ -59,15 +59,15 @@
       "name": "Pokemonarmy360",
       "url": "https://github.com/Pokemonarmy360"
     },
-    "description": "Free zero-server browser converter (formerly ESP32 Video2H) that turns MP4, WebM, MOV, and GIF files into ready-to-flash C/C++ PROGMEM arrays (video_data.h) with board flash and RAM budgeting for Arduino, ESP32, ESP8266, RP2040, STM32, M5Stack, Waveshare, XIAO, OLED, TFT, and E-Paper.",
-    "keywords": "Video2CPP, image2cpp for video, gif2cpp, video to C array, GIF to C array, MP4 to OLED, ESP32 video_data.h, SSD1306, SH1106, ILI9341, ST7789, GC9A01, GxEPD2, U8g2, JPEGDEC, PROGMEM"
+    "description": "Free zero-server browser converter that turns MP4, WebM, MOV, and GIF files into ready-to-flash video_data.h C header arrays with board flash and RAM budgeting for Arduino, ESP32, ESP8266, RP2040, STM32, M5Stack, Waveshare, XIAO, OLED, TFT, and E-Paper.",
+    "keywords": "ESP32 Video2H, ESP32 video to header, MP4 to video_data.h, GIF to C array, SSD1306, SH1106, ILI9341, ST7789, GC9A01, GxEPD2, U8g2, JPEGDEC, PROGMEM"
   }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2.0.1" />
 </head>
 <body>
   <header class="topbar">
@@ -80,10 +80,10 @@
       </div>
       <div>
         <div class="brand-title-row">
-          <h1>Video2CPP</h1>
+          <h1>ESP32 Video2H</h1>
           <span class="version-tag mono">v2.0</span>
         </div>
-        <p class="subtitle">Video &amp; GIF to C/C++ array converter (<code>video_data.h</code>) — formerly ESP32 Video2H</p>
+        <p class="subtitle">Local video &amp; GIF to <code>video_data.h</code> converter</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -761,8 +761,8 @@
     </div>
   </dialog>
 
-  <script src="registry.js"></script>
-  <script src="app.js"></script>
+  <script src="registry.js?v=2.0.1"></script>
+  <script src="app.js?v=2.0.1"></script>
   <script>
     (function () {
       const sliders = document.querySelectorAll('input[type="range"]');
