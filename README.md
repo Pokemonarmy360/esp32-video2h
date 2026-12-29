@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="preview.png" alt="ESP32 Video2H v2.0 interface showing Source Clip, Target Board flash budgeting, Display presets, Encoding controls, and Live Display Preview" width="100%" />
+  <img src="preview.png?v=2" alt="ESP32 Video2H v2.0 interface showing Source Clip, Target Board flash budgeting, Display presets, Encoding controls, and Live Display Preview" width="100%" />
 </p>
 
 ---
