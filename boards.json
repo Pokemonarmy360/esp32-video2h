@@ -1,0 +1,3486 @@
+{
+  "schema_version": "1.0",
+  "registry_version": "2026-12-29.2",
+  "maintainer": "Pokemonarmy360",
+  "sources": [
+    "arduino/ArduinoCore-avr",
+    "arduino/ArduinoCore-renesas",
+    "arduino/ArduinoCore-mbed",
+    "espressif/arduino-esp32",
+    "esp8266/Arduino",
+    "earlephilhower/arduino-pico",
+    "m5stack/M5Unified",
+    "stm32duino/Arduino_Core_STM32",
+    "PaulStoffregen/cores",
+    "platformio/platform-espressif32"
+  ],
+  "boards": [
+    {
+      "id": "common_arduino_nano",
+      "family": "Common",
+      "is_common": true,
+      "label": "Common Arduino Nano (ATmega328P \u00b7 lowest spec)",
+      "mcu": "ATmega328P",
+      "arch": "avr",
+      "flash_bytes": 32768,
+      "sram_bytes": 2048,
+      "psram_bytes": 0,
+      "bootloader_bytes": 2048,
+      "core_reserve_bytes": 14336,
+      "spi_mhz": 8,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 15,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "avr_32k_std",
+          "label": "30 KB usable (2 KB bootloader)",
+          "app_bytes": 30720
+        }
+      ],
+      "notes": "Only ~16 KB left for frames after U8g2/SSD1306 code. Avoid Adafruit_SSD1306 full framebuffer (uses 1 KB of 2 KB SRAM); use U8g2 page buffer.",
+      "lock_specs": false,
+      "valid_flash_bytes": [
+        16384,
+        32768
+      ],
+      "valid_sram_bytes": [
+        1024,
+        2048
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "common_arduino_old_168",
+      "family": "Common",
+      "is_common": true,
+      "label": "Common Nano / Pro Mini Clone (ATmega168 \u00b7 tiny)",
+      "mcu": "ATmega168",
+      "arch": "avr",
+      "flash_bytes": 16384,
+      "sram_bytes": 1024,
+      "psram_bytes": 0,
+      "bootloader_bytes": 2048,
+      "core_reserve_bytes": 10240,
+      "spi_mhz": 8,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 12,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        64,
+        48
+      ],
+      "partitions": [
+        {
+          "id": "avr_16k_std",
+          "label": "14 KB usable (2 KB bootloader)",
+          "app_bytes": 14336
+        }
+      ],
+      "notes": "Extreme low-spec clone: only ~4 KB free for bitmap frames. Use tiny 64x48 or 72x40 monochrome OLED.",
+      "lock_specs": false,
+      "valid_flash_bytes": [
+        16384
+      ],
+      "valid_sram_bytes": [
+        1024
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "common_esp8266",
+      "family": "Common",
+      "is_common": true,
+      "label": "Common ESP8266 (1 MB flash \u00b7 lowest spec)",
+      "mcu": "ESP8266",
+      "arch": "esp8266",
+      "flash_bytes": 1048576,
+      "sram_bytes": 81920,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 320000,
+      "spi_mhz": 20,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 10,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "esp8266_1m_no_fs",
+          "label": "1M (No SPIFFS \u00b7 ~1 MB sketch)",
+          "app_bytes": 1024000
+        },
+        {
+          "id": "esp8266_1m_256k",
+          "label": "1M (256K FS \u00b7 ~760 KB sketch)",
+          "app_bytes": 761856
+        }
+      ],
+      "notes": "Generic ESP-01/1M baseline. Great for monochrome OLED animations; MJPEG works only at small size and low FPS.",
+      "lock_specs": false,
+      "valid_flash_bytes": [
+        1048576,
+        4194304,
+        16777216
+      ],
+      "valid_sram_bytes": [
+        81920
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "common_esp32",
+      "family": "Common",
+      "is_common": true,
+      "label": "Common ESP32 DevKit (4 MB flash \u00b7 no PSRAM)",
+      "mcu": "ESP32-D0WD",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 532480,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 24,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Standard lowest-spec ESP32 baseline (4 MB flash, no PSRAM). Huge APP frees 3.0 MB without OTA.",
+      "lock_specs": false,
+      "valid_flash_bytes": [
+        4194304,
+        8388608,
+        16777216
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        0,
+        2097152,
+        4194304,
+        8388608
+      ]
+    },
+    {
+      "id": "common_rp2040",
+      "family": "Common",
+      "is_common": true,
+      "label": "Common RP2040 / Pico (2 MB flash \u00b7 264 KB RAM)",
+      "mcu": "RP2040",
+      "arch": "rp2040",
+      "flash_bytes": 2097152,
+      "sram_bytes": 270336,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 220000,
+      "spi_mhz": 30,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "rp2040_2m_def",
+          "label": "2M (No FS \u00b7 ~2.0 MB sketch)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "rp2040_2m_1mfs",
+          "label": "2M (1M FS \u00b7 ~1.0 MB sketch)",
+          "app_bytes": 1048576
+        }
+      ],
+      "notes": "Lowest-spec RP2040 baseline. Fast dual-core Cortex-M0+ handles OLED easily and small TFT MJPEG clips.",
+      "lock_specs": false,
+      "valid_flash_bytes": [
+        2097152,
+        4194304,
+        8388608,
+        16777216
+      ],
+      "valid_sram_bytes": [
+        270336
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "common_stm32",
+      "family": "Common",
+      "is_common": true,
+      "label": "Common STM32 Blue Pill (64 KB flash \u00b7 20 KB RAM)",
+      "mcu": "STM32F103C8",
+      "arch": "stm32",
+      "flash_bytes": 65536,
+      "sram_bytes": 20480,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 24576,
+      "spi_mhz": 18,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "stm32_64k",
+          "label": "64 KB Flash (no bootloader)",
+          "app_bytes": 65536
+        }
+      ],
+      "notes": "Best suited for 1-bit OLED loops (~40 KB usable on 64 KB build).",
+      "lock_specs": false,
+      "valid_flash_bytes": [
+        65536,
+        131072
+      ],
+      "valid_sram_bytes": [
+        20480
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_nano_328",
+      "family": "Arduino",
+      "label": "Arduino Nano",
+      "mcu": "ATmega328P",
+      "arch": "avr",
+      "flash_bytes": 32768,
+      "sram_bytes": 2048,
+      "psram_bytes": 0,
+      "bootloader_bytes": 2048,
+      "core_reserve_bytes": 14336,
+      "spi_mhz": 8,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 15,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "nano_old",
+          "label": "Old Bootloader (30 KB usable)",
+          "app_bytes": 30720
+        },
+        {
+          "id": "nano_opti",
+          "label": "Optiboot (31.5 KB usable)",
+          "app_bytes": 32256
+        }
+      ],
+      "notes": "Classic 5V 16 MHz Nano. Very tight flash \u2014 trim to 0.5-3s monochrome OLED animations.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        32768
+      ],
+      "valid_sram_bytes": [
+        2048
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_uno_r3",
+      "family": "Arduino",
+      "label": "Arduino Uno R3",
+      "mcu": "ATmega328P",
+      "arch": "avr",
+      "flash_bytes": 32768,
+      "sram_bytes": 2048,
+      "psram_bytes": 0,
+      "bootloader_bytes": 512,
+      "core_reserve_bytes": 14336,
+      "spi_mhz": 8,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 15,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "uno_r3",
+          "label": "31.5 KB usable (512 B Optiboot)",
+          "app_bytes": 32256
+        }
+      ],
+      "notes": "Same chip as Nano with smaller 512 B bootloader (~1.5 KB extra room).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        32768
+      ],
+      "valid_sram_bytes": [
+        2048
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_pro_mini",
+      "family": "Arduino",
+      "label": "Arduino Pro Mini 328",
+      "mcu": "ATmega328P",
+      "arch": "avr",
+      "flash_bytes": 32768,
+      "sram_bytes": 2048,
+      "psram_bytes": 0,
+      "bootloader_bytes": 2048,
+      "core_reserve_bytes": 14336,
+      "spi_mhz": 8,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 15,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "promini_328",
+          "label": "30 KB usable (2 KB bootloader)",
+          "app_bytes": 30720
+        }
+      ],
+      "notes": "3.3V 8 MHz variants run SPI at 4 MHz max.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        32768
+      ],
+      "valid_sram_bytes": [
+        2048
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_leonardo",
+      "family": "Arduino",
+      "label": "Arduino Leonardo / Pro Micro",
+      "mcu": "ATmega32U4",
+      "arch": "avr",
+      "flash_bytes": 32768,
+      "sram_bytes": 2560,
+      "psram_bytes": 0,
+      "bootloader_bytes": 4096,
+      "core_reserve_bytes": 15360,
+      "spi_mhz": 8,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 15,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "u4_28k",
+          "label": "28 KB usable (4 KB Caterina)",
+          "app_bytes": 28672
+        }
+      ],
+      "notes": "USB CDC takes ~4 KB flash, leaving ~13 KB for monochrome frames.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        32768
+      ],
+      "valid_sram_bytes": [
+        2560
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_nano_every",
+      "family": "Arduino",
+      "label": "Arduino Nano Every",
+      "mcu": "ATmega4809",
+      "arch": "avr",
+      "flash_bytes": 49152,
+      "sram_bytes": 6144,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 16384,
+      "spi_mhz": 8,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 20,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "nano_every",
+          "label": "48 KB usable",
+          "app_bytes": 49152
+        }
+      ],
+      "notes": "Triple the SRAM of classic Nano (~32 KB free for OLED bitmaps).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        49152
+      ],
+      "valid_sram_bytes": [
+        6144
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_mega_2560",
+      "family": "Arduino",
+      "label": "Arduino Mega 2560",
+      "mcu": "ATmega2560",
+      "arch": "avr",
+      "flash_bytes": 262144,
+      "sram_bytes": 8192,
+      "psram_bytes": 0,
+      "bootloader_bytes": 8192,
+      "core_reserve_bytes": 20480,
+      "spi_mhz": 8,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 20,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "mega_256",
+          "label": "248 KB usable (8 KB bootloader)",
+          "app_bytes": 253952
+        }
+      ],
+      "notes": "Good for multi-second monochrome OLED animations (~230 KB free). Arrays over 64 KB need pgm_read_byte_far().",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        262144
+      ],
+      "valid_sram_bytes": [
+        8192
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_uno_r4_minima",
+      "family": "Arduino",
+      "label": "Arduino Uno R4 Minima",
+      "mcu": "RA4M1",
+      "arch": "renesas",
+      "flash_bytes": 262144,
+      "sram_bytes": 32768,
+      "psram_bytes": 0,
+      "bootloader_bytes": 16384,
+      "core_reserve_bytes": 56000,
+      "spi_mhz": 16,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "r4_minima",
+          "label": "240 KB usable",
+          "app_bytes": 245760
+        }
+      ],
+      "notes": "32-bit Cortex-M4 at 48 MHz. Plenty of SRAM for OLED and tiny RGB565 icons.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        262144
+      ],
+      "valid_sram_bytes": [
+        32768
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_uno_r4_wifi",
+      "family": "Arduino",
+      "label": "Arduino Uno R4 WiFi",
+      "mcu": "RA4M1 + ESP32-S3",
+      "arch": "renesas",
+      "flash_bytes": 262144,
+      "sram_bytes": 32768,
+      "psram_bytes": 0,
+      "bootloader_bytes": 16384,
+      "core_reserve_bytes": 68000,
+      "spi_mhz": 16,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "r4_wifi",
+          "label": "240 KB usable",
+          "app_bytes": 245760
+        }
+      ],
+      "notes": "Sketch runs on RA4M1 (256 KB flash, 32 KB SRAM).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        262144
+      ],
+      "valid_sram_bytes": [
+        32768
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_nano_33_iot",
+      "family": "Arduino",
+      "label": "Arduino Nano 33 IoT",
+      "mcu": "SAMD21G18",
+      "arch": "samd",
+      "flash_bytes": 262144,
+      "sram_bytes": 32768,
+      "psram_bytes": 0,
+      "bootloader_bytes": 8192,
+      "core_reserve_bytes": 48000,
+      "spi_mhz": 12,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "samd21_256",
+          "label": "248 KB usable",
+          "app_bytes": 253952
+        }
+      ],
+      "notes": "3.3V ARM Cortex-M0+ (~200 KB usable for monochrome animations).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        262144
+      ],
+      "valid_sram_bytes": [
+        32768
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_nano_33_ble",
+      "family": "Arduino",
+      "label": "Arduino Nano 33 BLE / Sense",
+      "mcu": "nRF52840",
+      "arch": "nrf52",
+      "flash_bytes": 1048576,
+      "sram_bytes": 262144,
+      "psram_bytes": 0,
+      "bootloader_bytes": 65536,
+      "core_reserve_bytes": 140000,
+      "spi_mhz": 32,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 12,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "nrf52840_1m",
+          "label": "960 KB usable (Mbed/BLE)",
+          "app_bytes": 983040
+        }
+      ],
+      "notes": "256 KB RAM handles smooth grayscale/mono OLED and short TFT clips.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        1048576
+      ],
+      "valid_sram_bytes": [
+        262144
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_nano_rp2040_connect",
+      "family": "Arduino",
+      "label": "Arduino Nano RP2040 Connect",
+      "mcu": "RP2040",
+      "arch": "rp2040",
+      "flash_bytes": 16777216,
+      "sram_bytes": 270336,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 280000,
+      "spi_mhz": 30,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "nano_rp2040_16m",
+          "label": "16 MB (Mbed full sketch)",
+          "app_bytes": 16000000
+        },
+        {
+          "id": "nano_rp2040_8m",
+          "label": "8 MB app / 8 MB FS",
+          "app_bytes": 8388608
+        }
+      ],
+      "notes": "Large 16 MB QSPI flash lets you pack long OLED or TFT clips.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        270336
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_nano_esp32",
+      "family": "Arduino",
+      "label": "Arduino Nano ESP32",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 524288,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Full 8 MB PSRAM allows single-buffer 320x240 blitting at 30 FPS.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "arduino_due",
+      "family": "Arduino",
+      "label": "Arduino Due",
+      "mcu": "SAM3X8E",
+      "arch": "arm",
+      "flash_bytes": 524288,
+      "sram_bytes": 98304,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 56000,
+      "spi_mhz": 42,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 12,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "due_512k",
+          "label": "512 KB Flash",
+          "app_bytes": 524288
+        }
+      ],
+      "notes": "3.3V only I/O; ~468 KB flash free for OLED or short TFT clips.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        524288
+      ],
+      "valid_sram_bytes": [
+        98304
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "arduino_giga_r1",
+      "family": "Arduino",
+      "label": "Arduino GIGA R1 WiFi",
+      "mcu": "STM32H747XI",
+      "arch": "arm",
+      "flash_bytes": 2097152,
+      "sram_bytes": 1048576,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 131072,
+      "core_reserve_bytes": 320000,
+      "spi_mhz": 50,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        480,
+        320
+      ],
+      "partitions": [
+        {
+          "id": "giga_2m",
+          "label": "1.87 MB internal flash",
+          "app_bytes": 1966080
+        }
+      ],
+      "notes": "480 MHz Cortex-M7 + 8 MB SDRAM decodes MJPEG effortlessly (internal flash is 2 MB).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        2097152
+      ],
+      "valid_sram_bytes": [
+        1048576
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "esp32_devkit_4m",
+      "family": "ESP32",
+      "label": "ESP32 Dev Module",
+      "mcu": "ESP32",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 532480,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 24,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Select Huge APP in Arduino IDE Tools -> Partition Scheme to get 3.0 MB for video_data.h.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "esp32_wrover_16m",
+      "family": "ESP32",
+      "label": "ESP32-WROVER N16R8",
+      "mcu": "ESP32",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 532480,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 28,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "PSRAM allows smooth buffered TFT output.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "esp32_s2_4m",
+      "family": "ESP32",
+      "label": "ESP32-S2 Dev",
+      "mcu": "ESP32-S2",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 327680,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 400000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Single-core Xtensa LX7; 240x240 or 240x180 runs smoother than 320x240.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        327680
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "esp32_c3_4m",
+      "family": "ESP32",
+      "label": "ESP32-C3 SuperMini / Dev",
+      "mcu": "ESP32-C3",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 409600,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 380000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Single-core RISC-V 160 MHz. Very popular with 0.96\" OLED and 1.28\" GC9A01.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        409600
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "esp32_c6_4m",
+      "family": "ESP32",
+      "label": "ESP32-C6 DevKitC-1",
+      "mcu": "ESP32-C6",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 524288,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 20,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Single-core RISC-V 160 MHz with Wi-Fi 6.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "esp32_c5_n16r8",
+      "family": "ESP32",
+      "label": "ESP32-C5 DevKitC-1 N16R8",
+      "mcu": "ESP32-C5",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 393216,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "240 MHz RISC-V with 8 MB PSRAM. Holds 320x240 @ 30 FPS smoothly with single-blit PSRAM buffer.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        393216
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "esp32_s3_n8r2",
+      "family": "ESP32",
+      "label": "ESP32-S3 DevKitC N8R2",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 8388608,
+      "sram_bytes": 524288,
+      "psram_bytes": 2097152,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "large_spiffs_8m",
+          "label": "Large SPIFFS 8MB (1.25 MB app \u00b7 5.4 MB FS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "default_8m",
+          "label": "Default 8MB (3.19 MB app \u00b7 1.5 MB FS)",
+          "app_bytes": 3342336
+        },
+        {
+          "id": "custom_8m_6m",
+          "label": "Custom 8MB (6.5 MB app)",
+          "app_bytes": 6815744
+        },
+        {
+          "id": "max_app_8m",
+          "label": "Max APP 8MB (7.875 MB app \u00b7 no FS)",
+          "app_bytes": 8257536
+        }
+      ],
+      "notes": "8 MB flash with 2 MB quad PSRAM.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        8388608
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        2097152
+      ]
+    },
+    {
+      "id": "esp32_s3_n16r8",
+      "family": "ESP32",
+      "label": "ESP32-S3 DevKitC N16R8",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 524288,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 80,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Dual-core 240 MHz LX7 + octal PSRAM. Ideal for high-quality 320x240 @ 30 FPS.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "esp32_p4_16m",
+      "family": "ESP32",
+      "label": "ESP32-P4 Function EV",
+      "mcu": "ESP32-P4",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 786432,
+      "psram_bytes": 33554432,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 480000,
+      "spi_mhz": 80,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        480,
+        320
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Dual-core 400 MHz RISC-V with hardware JPEG accelerator.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        786432
+      ],
+      "valid_psram_bytes": [
+        33554432
+      ]
+    },
+    {
+      "id": "esp8266_nodemcu_4m",
+      "family": "ESP32",
+      "label": "ESP8266 NodeMCU v2/v3",
+      "mcu": "ESP8266",
+      "arch": "esp8266",
+      "flash_bytes": 4194304,
+      "sram_bytes": 81920,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 320000,
+      "spi_mhz": 27,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 12,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "8266_4m_def",
+          "label": "4M (2M FS \u00b7 ~1.0 MB sketch)",
+          "app_bytes": 1048576
+        },
+        {
+          "id": "8266_4m_nofs",
+          "label": "4M (No FS \u00b7 ~1.0 MB sketch)",
+          "app_bytes": 1048576
+        }
+      ],
+      "notes": "ESP8266 PROGMEM XIP code+data space is capped at ~1 MB regardless of 4 MB flash (extra flash goes to LittleFS).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        81920
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "wemos_d1_mini",
+      "family": "Wemos",
+      "label": "Wemos / Lolin D1 Mini",
+      "mcu": "ESP8266",
+      "arch": "esp8266",
+      "flash_bytes": 4194304,
+      "sram_bytes": 81920,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 320000,
+      "spi_mhz": 27,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 12,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        64,
+        48
+      ],
+      "partitions": [
+        {
+          "id": "d1_4m_1m",
+          "label": "4M (~1.0 MB sketch cap)",
+          "app_bytes": 1048576
+        }
+      ],
+      "notes": "Popular with the 0.66\" 64x48 SSD1306 shield. ESP8266 sketch space tops out at ~1 MB.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        81920
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "wemos_s2_mini",
+      "family": "Wemos",
+      "label": "Lolin S2 Mini",
+      "mcu": "ESP32-S2",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 327680,
+      "psram_bytes": 2097152,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 400000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Compact board with 2 MB onboard PSRAM.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        327680
+      ],
+      "valid_psram_bytes": [
+        2097152
+      ]
+    },
+    {
+      "id": "wemos_s3_mini",
+      "family": "Wemos",
+      "label": "Lolin S3 Mini",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 524288,
+      "psram_bytes": 2097152,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Compact dual-core S3 with 2 MB PSRAM.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        2097152
+      ]
+    },
+    {
+      "id": "wemos_c3_mini",
+      "family": "Wemos",
+      "label": "Lolin C3 Mini",
+      "mcu": "ESP32-C3",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 409600,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 380000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Single-core RISC-V; works well for OLED and 1.28\" round TFT.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        409600
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "wemos_d32_pro",
+      "family": "Wemos",
+      "label": "Lolin D32 Pro",
+      "mcu": "ESP32-WROVER",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 532480,
+      "psram_bytes": 4194304,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 28,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Direct TFT connector + 16 MB flash + 4 MB PSRAM.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        4194304
+      ]
+    },
+    {
+      "id": "m5_core_basic",
+      "family": "M5Stack",
+      "label": "M5Stack Core / Basic / Gray",
+      "mcu": "ESP32",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 532480,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 450000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 24,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Built-in 2.0\" ILI9342C 320x240 display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "m5_core2",
+      "family": "M5Stack",
+      "label": "M5Stack Core2",
+      "mcu": "ESP32",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 532480,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 480000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 26,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Built-in 2.0\" 320x240 IPS touch display + 8 MB PSRAM.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "m5_cores3",
+      "family": "M5Stack",
+      "label": "M5Stack CoreS3 / SE",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 524288,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 480000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "ESP32-S3 + 8 MB PSRAM + 320x240 IPS.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "m5_cardputer",
+      "family": "M5Stack",
+      "label": "M5Stack Cardputer",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 8388608,
+      "sram_bytes": 524288,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        135
+      ],
+      "partitions": [
+        {
+          "id": "large_spiffs_8m",
+          "label": "Large SPIFFS 8MB (1.25 MB app \u00b7 5.4 MB FS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "default_8m",
+          "label": "Default 8MB (3.19 MB app \u00b7 1.5 MB FS)",
+          "app_bytes": 3342336
+        },
+        {
+          "id": "custom_8m_6m",
+          "label": "Custom 8MB (6.5 MB app)",
+          "app_bytes": 6815744
+        },
+        {
+          "id": "max_app_8m",
+          "label": "Max APP 8MB (7.875 MB app \u00b7 no FS)",
+          "app_bytes": 8257536
+        }
+      ],
+      "notes": "Built-in 1.14\" ST7789 240x135 landscape display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        8388608
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "m5_stickc_plus",
+      "family": "M5Stack",
+      "label": "M5StickC Plus",
+      "mcu": "ESP32-PICO-D4",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 532480,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 440000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 28,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        135
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Built-in 1.14\" ST7789V2 135x240 display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "m5_stickc_plus2",
+      "family": "M5Stack",
+      "label": "M5StickC Plus2",
+      "mcu": "ESP32-PICO-V3-02",
+      "arch": "esp32",
+      "flash_bytes": 8388608,
+      "sram_bytes": 532480,
+      "psram_bytes": 2097152,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 440000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        135
+      ],
+      "partitions": [
+        {
+          "id": "large_spiffs_8m",
+          "label": "Large SPIFFS 8MB (1.25 MB app \u00b7 5.4 MB FS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "default_8m",
+          "label": "Default 8MB (3.19 MB app \u00b7 1.5 MB FS)",
+          "app_bytes": 3342336
+        },
+        {
+          "id": "custom_8m_6m",
+          "label": "Custom 8MB (6.5 MB app)",
+          "app_bytes": 6815744
+        },
+        {
+          "id": "max_app_8m",
+          "label": "Max APP 8MB (7.875 MB app \u00b7 no FS)",
+          "app_bytes": 8257536
+        }
+      ],
+      "notes": "Double the flash of StickC Plus + 2 MB PSRAM.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        8388608
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        2097152
+      ]
+    },
+    {
+      "id": "m5_atoms3",
+      "family": "M5Stack",
+      "label": "M5Stack AtomS3",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 8388608,
+      "sram_bytes": 524288,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        128,
+        128
+      ],
+      "partitions": [
+        {
+          "id": "large_spiffs_8m",
+          "label": "Large SPIFFS 8MB (1.25 MB app \u00b7 5.4 MB FS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "default_8m",
+          "label": "Default 8MB (3.19 MB app \u00b7 1.5 MB FS)",
+          "app_bytes": 3342336
+        },
+        {
+          "id": "custom_8m_6m",
+          "label": "Custom 8MB (6.5 MB app)",
+          "app_bytes": 6815744
+        },
+        {
+          "id": "max_app_8m",
+          "label": "Max APP 8MB (7.875 MB app \u00b7 no FS)",
+          "app_bytes": 8257536
+        }
+      ],
+      "notes": "Built-in 0.85\" GC9107 128x128 IPS \u2014 tiny frames fit very long loops.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        8388608
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "m5_atoms3r",
+      "family": "M5Stack",
+      "label": "M5Stack AtomS3R",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 8388608,
+      "sram_bytes": 524288,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        128,
+        128
+      ],
+      "partitions": [
+        {
+          "id": "large_spiffs_8m",
+          "label": "Large SPIFFS 8MB (1.25 MB app \u00b7 5.4 MB FS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "default_8m",
+          "label": "Default 8MB (3.19 MB app \u00b7 1.5 MB FS)",
+          "app_bytes": 3342336
+        },
+        {
+          "id": "custom_8m_6m",
+          "label": "Custom 8MB (6.5 MB app)",
+          "app_bytes": 6815744
+        },
+        {
+          "id": "max_app_8m",
+          "label": "Max APP 8MB (7.875 MB app \u00b7 no FS)",
+          "app_bytes": 8257536
+        }
+      ],
+      "notes": "Adds 8 MB PSRAM to AtomS3.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        8388608
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "m5_dial",
+      "family": "M5Stack",
+      "label": "M5Dial",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 8388608,
+      "sram_bytes": 524288,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 440000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "large_spiffs_8m",
+          "label": "Large SPIFFS 8MB (1.25 MB app \u00b7 5.4 MB FS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "default_8m",
+          "label": "Default 8MB (3.19 MB app \u00b7 1.5 MB FS)",
+          "app_bytes": 3342336
+        },
+        {
+          "id": "custom_8m_6m",
+          "label": "Custom 8MB (6.5 MB app)",
+          "app_bytes": 6815744
+        },
+        {
+          "id": "max_app_8m",
+          "label": "Max APP 8MB (7.875 MB app \u00b7 no FS)",
+          "app_bytes": 8257536
+        }
+      ],
+      "notes": "Built-in 1.28\" round GC9A01 240x240 display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        8388608
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "waveshare_c5_n32r8",
+      "family": "Waveshare",
+      "label": "Waveshare ESP32-C5-WIFI6-KIT N32R8",
+      "mcu": "ESP32-C5",
+      "arch": "esp32",
+      "flash_bytes": 33554432,
+      "sram_bytes": 393216,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "large_lfs_32m",
+          "label": "Large LittleFS 32MB (4.5 MB app \u00b7 22.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_32m",
+          "label": "Default 32MB (12.5 MB app \u00b7 6.75 MB FS)",
+          "app_bytes": 13107200
+        },
+        {
+          "id": "custom_32m_xip",
+          "label": "Custom 32MB (15.5 MB app \u00b7 XIP safe)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Even with 32 MB flash, ESP32-C5 memory-mapped drom_seg caps a single PROGMEM array at ~15.5 MB (use .incbin above ~14 MB).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        33554432
+      ],
+      "valid_sram_bytes": [
+        393216
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "waveshare_c5_n16r8",
+      "family": "Waveshare",
+      "label": "Waveshare ESP32-C5-WIFI6-KIT N16R8",
+      "mcu": "ESP32-C5",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 393216,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Same XIP limit as N32R8 (~15.5 MB max app).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        393216
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "waveshare_c5_lcd35",
+      "family": "Waveshare",
+      "label": "Waveshare ESP32-C5-Touch-LCD-3.5",
+      "mcu": "ESP32-C5",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 393216,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 450000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 20,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        480,
+        320
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Built-in ST7796 480x320 touch display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        393216
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "waveshare_s3_zero",
+      "family": "Waveshare",
+      "label": "Waveshare ESP32-S3-Zero",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 524288,
+      "psram_bytes": 2097152,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Stamp-sized S3 board with 2 MB PSRAM.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        2097152
+      ]
+    },
+    {
+      "id": "waveshare_s3_lcd169",
+      "family": "Waveshare",
+      "label": "Waveshare ESP32-S3-Touch-LCD-1.69",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 524288,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 440000,
+      "spi_mhz": 80,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        280
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Built-in ST7789V2 240x280 rounded IPS.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "waveshare_c6_lcd147",
+      "family": "Waveshare",
+      "label": "Waveshare ESP32-C6-LCD-1.47",
+      "mcu": "ESP32-C6",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 524288,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 22,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        172,
+        320
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Built-in ST7789 172x320 rounded display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "waveshare_rp2040_lcd128",
+      "family": "Waveshare",
+      "label": "Waveshare RP2040-LCD-1.28",
+      "mcu": "RP2040",
+      "arch": "rp2040",
+      "flash_bytes": 2097152,
+      "sram_bytes": 270336,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 220000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "ws_rp_2m",
+          "label": "2M (No FS \u00b7 ~2.0 MB sketch)",
+          "app_bytes": 2097152
+        }
+      ],
+      "notes": "Built-in 1.28\" round GC9A01 240x240 display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        2097152
+      ],
+      "valid_sram_bytes": [
+        270336
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "xiao_samd21",
+      "family": "XIAO",
+      "label": "Seeed XIAO SAMD21",
+      "mcu": "SAMD21G18",
+      "arch": "samd",
+      "flash_bytes": 262144,
+      "sram_bytes": 32768,
+      "psram_bytes": 0,
+      "bootloader_bytes": 8192,
+      "core_reserve_bytes": 48000,
+      "spi_mhz": 12,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "xiao_samd",
+          "label": "248 KB usable",
+          "app_bytes": 253952
+        }
+      ],
+      "notes": "Compact Cortex-M0+ suited for monochrome OLED loops.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        262144
+      ],
+      "valid_sram_bytes": [
+        32768
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "xiao_rp2040",
+      "family": "XIAO",
+      "label": "Seeed XIAO RP2040",
+      "mcu": "RP2040",
+      "arch": "rp2040",
+      "flash_bytes": 2097152,
+      "sram_bytes": 270336,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 220000,
+      "spi_mhz": 30,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "xiao_rp_2m",
+          "label": "2M (No FS \u00b7 ~2.0 MB sketch)",
+          "app_bytes": 2097152
+        }
+      ],
+      "notes": "Thumb-sized RP2040.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        2097152
+      ],
+      "valid_sram_bytes": [
+        270336
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "xiao_nrf52840",
+      "family": "XIAO",
+      "label": "Seeed XIAO nRF52840 / Sense",
+      "mcu": "nRF52840",
+      "arch": "nrf52",
+      "flash_bytes": 1048576,
+      "sram_bytes": 262144,
+      "psram_bytes": 0,
+      "bootloader_bytes": 65536,
+      "core_reserve_bytes": 140000,
+      "spi_mhz": 32,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 12,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "xiao_nrf_1m",
+          "label": "960 KB internal flash",
+          "app_bytes": 983040
+        }
+      ],
+      "notes": "Internal XIP flash is 1 MB (extra 2 MB chip is external QSPI data flash).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        1048576
+      ],
+      "valid_sram_bytes": [
+        262144
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "xiao_esp32c3",
+      "family": "XIAO",
+      "label": "Seeed XIAO ESP32C3",
+      "mcu": "ESP32-C3",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 409600,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 380000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Pairs cleanly with the XIAO Round Display (GC9A01 240x240).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        409600
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "xiao_esp32c6",
+      "family": "XIAO",
+      "label": "Seeed XIAO ESP32C6",
+      "mcu": "ESP32-C6",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 524288,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 20,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Wi-Fi 6 compact board.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "xiao_esp32s3",
+      "family": "XIAO",
+      "label": "Seeed XIAO ESP32S3 / Sense",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 8388608,
+      "sram_bytes": 524288,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 80,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "large_spiffs_8m",
+          "label": "Large SPIFFS 8MB (1.25 MB app \u00b7 5.4 MB FS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "default_8m",
+          "label": "Default 8MB (3.19 MB app \u00b7 1.5 MB FS)",
+          "app_bytes": 3342336
+        },
+        {
+          "id": "custom_8m_6m",
+          "label": "Custom 8MB (6.5 MB app)",
+          "app_bytes": 6815744
+        },
+        {
+          "id": "max_app_8m",
+          "label": "Max APP 8MB (7.875 MB app \u00b7 no FS)",
+          "app_bytes": 8257536
+        }
+      ],
+      "notes": "Tiny S3 powerhouse with 8 MB octal PSRAM.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        8388608
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "rpi_pico",
+      "family": "Raspberry Pi",
+      "label": "Raspberry Pi Pico",
+      "mcu": "RP2040",
+      "arch": "rp2040",
+      "flash_bytes": 2097152,
+      "sram_bytes": 270336,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 220000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 18,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "pico_2m",
+          "label": "2M (No FS \u00b7 ~2.0 MB sketch)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "pico_1mfs",
+          "label": "2M (1M LittleFS \u00b7 ~1.0 MB)",
+          "app_bytes": 1048576
+        }
+      ],
+      "notes": "133 MHz dual-core Cortex-M0+. Works well with SSD1306/ST7789.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        2097152
+      ],
+      "valid_sram_bytes": [
+        270336
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "rpi_pico_w",
+      "family": "Raspberry Pi",
+      "label": "Raspberry Pi Pico W",
+      "mcu": "RP2040",
+      "arch": "rp2040",
+      "flash_bytes": 2097152,
+      "sram_bytes": 270336,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 380000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 16,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "picow_2m",
+          "label": "2M (Wi-Fi driver ~380 KB)",
+          "app_bytes": 2097152
+        }
+      ],
+      "notes": "CYW43 wireless blob uses extra flash (~160 KB more than Pico).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        2097152
+      ],
+      "valid_sram_bytes": [
+        270336
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "rpi_pico_2",
+      "family": "Raspberry Pi",
+      "label": "Raspberry Pi Pico 2 / 2 W",
+      "mcu": "RP2350",
+      "arch": "rp2040",
+      "flash_bytes": 4194304,
+      "sram_bytes": 532480,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 240000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 28,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "pico2_4m",
+          "label": "4M (No FS \u00b7 ~4.0 MB sketch)",
+          "app_bytes": 4194304
+        },
+        {
+          "id": "pico2_2mfs",
+          "label": "4M (2M LittleFS \u00b7 ~2.0 MB)",
+          "app_bytes": 2097152
+        }
+      ],
+      "notes": "150 MHz Cortex-M33 with FPU \u2014 much faster JPEG decode than RP2040.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "lilygo_t_display_s3",
+      "family": "More",
+      "label": "LilyGO T-Display-S3",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 524288,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 80,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        170
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Built-in 1.9\" parallel ST7789 320x170 display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "lilygo_t_display_c5",
+      "family": "More",
+      "label": "LilyGO T-Display-C5",
+      "mcu": "ESP32-C5",
+      "arch": "esp32",
+      "flash_bytes": 16777216,
+      "sram_bytes": 393216,
+      "psram_bytes": 8388608,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 26,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        172,
+        320
+      ],
+      "partitions": [
+        {
+          "id": "app3m_fat9m_16m",
+          "label": "16M FATFS (3.0 MB app \u00b7 9.9 MB FAT)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "large_spiffs_16m",
+          "label": "Large SPIFFS 16MB (4.5 MB app \u00b7 6.9 MB FS)",
+          "app_bytes": 4718592
+        },
+        {
+          "id": "default_16m",
+          "label": "Default 16MB (6.25 MB app \u00b7 3.4 MB FS)",
+          "app_bytes": 6553600
+        },
+        {
+          "id": "custom_16m_14m",
+          "label": "Custom 16MB (14.5 MB app)",
+          "app_bytes": 15204352
+        },
+        {
+          "id": "custom_16m_xip",
+          "label": "Max XIP 16MB (15.5 MB app)",
+          "app_bytes": 16252928
+        }
+      ],
+      "notes": "Compact ESP32-C5 with built-in ST7789.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        16777216
+      ],
+      "valid_sram_bytes": [
+        393216
+      ],
+      "valid_psram_bytes": [
+        8388608
+      ]
+    },
+    {
+      "id": "cyd_2432s028",
+      "family": "More",
+      "label": "CYD 2432S028",
+      "mcu": "ESP32",
+      "arch": "esp32",
+      "flash_bytes": 4194304,
+      "sram_bytes": 532480,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 40,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 24,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "default_4m",
+          "label": "Default 4MB (1.25 MB app \u00b7 1.5 MB SPIFFS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "min_spiffs_4m",
+          "label": "Min SPIFFS (1.875 MB app \u00b7 190 KB FS)",
+          "app_bytes": 1966080
+        },
+        {
+          "id": "no_ota_4m",
+          "label": "No OTA (2.0 MB app \u00b7 1.9 MB SPIFFS)",
+          "app_bytes": 2097152
+        },
+        {
+          "id": "huge_app_4m",
+          "label": "Huge APP (3.0 MB app \u00b7 900 KB SPIFFS)",
+          "app_bytes": 3145728
+        },
+        {
+          "id": "max_app_4m",
+          "label": "Max APP 4MB (3.875 MB app \u00b7 no FS)",
+          "app_bytes": 4063232
+        }
+      ],
+      "notes": "Built-in 2.8\" ILI9341/ST7789 320x240 display.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304
+      ],
+      "valid_sram_bytes": [
+        532480
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "teensy_40",
+      "family": "More",
+      "label": "Teensy 4.0",
+      "mcu": "i.MX RT1062",
+      "arch": "teensy",
+      "flash_bytes": 2031616,
+      "sram_bytes": 1048576,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 120000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        320,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "t40_2m",
+          "label": "1.94 MB program flash",
+          "app_bytes": 2031616
+        }
+      ],
+      "notes": "600 MHz Cortex-M7 \u2014 zero decode bottleneck.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        2031616
+      ],
+      "valid_sram_bytes": [
+        1048576
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "teensy_41",
+      "family": "More",
+      "label": "Teensy 4.1",
+      "mcu": "i.MX RT1062",
+      "arch": "teensy",
+      "flash_bytes": 8126464,
+      "sram_bytes": 1048576,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 120000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        480,
+        320
+      ],
+      "partitions": [
+        {
+          "id": "t41_8m",
+          "label": "7.75 MB program flash",
+          "app_bytes": 8126464
+        }
+      ],
+      "notes": "600 MHz Cortex-M7 with optional 8/16 MB PSRAM solder pads.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        8126464
+      ],
+      "valid_sram_bytes": [
+        1048576
+      ],
+      "valid_psram_bytes": [
+        0,
+        8388608,
+        16777216
+      ]
+    },
+    {
+      "id": "stm32f411_blackpill",
+      "family": "More",
+      "label": "STM32F411 Black Pill",
+      "mcu": "STM32F411CE",
+      "arch": "stm32",
+      "flash_bytes": 524288,
+      "sram_bytes": 131072,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 48000,
+      "spi_mhz": 48,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 14,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "f411_512k",
+          "label": "512 KB Flash",
+          "app_bytes": 524288
+        }
+      ],
+      "notes": "100 MHz Cortex-M4F; ~476 KB free for OLED or short TFT clips.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        524288
+      ],
+      "valid_sram_bytes": [
+        131072
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "stm32f103_bluepill",
+      "family": "More",
+      "label": "STM32F103C8 Blue Pill",
+      "mcu": "STM32F103C8",
+      "arch": "stm32",
+      "flash_bytes": 65536,
+      "sram_bytes": 20480,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 24576,
+      "spi_mhz": 18,
+      "i2c_khz": 400,
+      "mjpeg_capable": false,
+      "mjpeg_max_fps": 0,
+      "mono_max_fps": 30,
+      "recommended_cat": "mono_oled",
+      "recommended_res": [
+        128,
+        64
+      ],
+      "partitions": [
+        {
+          "id": "f103_64k",
+          "label": "64 KB Flash",
+          "app_bytes": 65536
+        }
+      ],
+      "notes": "Classic low-cost STM32; best for monochrome OLED.",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        65536,
+        131072
+      ],
+      "valid_sram_bytes": [
+        20480
+      ],
+      "valid_psram_bytes": [
+        0
+      ]
+    },
+    {
+      "id": "adafruit_qtpy_s3",
+      "family": "More",
+      "label": "Adafruit QT Py ESP32-S3",
+      "mcu": "ESP32-S3",
+      "arch": "esp32",
+      "flash_bytes": 8388608,
+      "sram_bytes": 524288,
+      "psram_bytes": 0,
+      "bootloader_bytes": 0,
+      "core_reserve_bytes": 420000,
+      "spi_mhz": 60,
+      "i2c_khz": 400,
+      "mjpeg_capable": true,
+      "mjpeg_max_fps": 30,
+      "mono_max_fps": 30,
+      "recommended_cat": "color_tft",
+      "recommended_res": [
+        240,
+        240
+      ],
+      "partitions": [
+        {
+          "id": "large_spiffs_8m",
+          "label": "Large SPIFFS 8MB (1.25 MB app \u00b7 5.4 MB FS)",
+          "app_bytes": 1310720
+        },
+        {
+          "id": "default_8m",
+          "label": "Default 8MB (3.19 MB app \u00b7 1.5 MB FS)",
+          "app_bytes": 3342336
+        },
+        {
+          "id": "custom_8m_6m",
+          "label": "Custom 8MB (6.5 MB app)",
+          "app_bytes": 6815744
+        },
+        {
+          "id": "max_app_8m",
+          "label": "Max APP 8MB (7.875 MB app \u00b7 no FS)",
+          "app_bytes": 8257536
+        }
+      ],
+      "notes": "Tiny S3 form factor (also exists as 4 MB / 2 MB PSRAM variant).",
+      "lock_specs": true,
+      "valid_flash_bytes": [
+        4194304,
+        8388608
+      ],
+      "valid_sram_bytes": [
+        524288
+      ],
+      "valid_psram_bytes": [
+        0,
+        2097152
+      ]
+    }
+  ]
+}
